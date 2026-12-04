@@ -164,16 +164,17 @@ def main(argv: list[str] | None = None) -> None:
     port = sock.getsockname()[1]
     os.environ["OTP_LOCAL_PORT"] = str(port)
     print(f"OTP_LOCAL_PORT={port}", flush=True)
-    import urllib.parse
-    start_url = (f"http://127.0.0.1:{port}/api/local/session?token="
-                 f"{urllib.parse.quote(os.environ['OTP_LOCAL_TOKEN'], safe='')}&next=%2F")
-    print(f"OpenTakeoff is running. Open this address once in your browser (it signs this browser in):\n  {start_url}", flush=True)
-    if sys.stdout.isatty():
-        try:
-            import webbrowser
-            webbrowser.open(start_url)
-        except Exception:   # noqa: BLE001 - the printed address is enough
-            pass
+    if os.getenv("OTP_HEADLESS") != "1":
+        import urllib.parse
+        start_url = (f"http://127.0.0.1:{port}/api/local/session?token="
+                     f"{urllib.parse.quote(os.environ['OTP_LOCAL_TOKEN'], safe='')}&next=%2F")
+        print(f"OpenTakeoff is running. Open this address once in your browser (it signs this browser in):\n  {start_url}", flush=True)
+        if sys.stdout.isatty():
+            try:
+                import webbrowser
+                webbrowser.open(start_url)
+            except Exception:   # noqa: BLE001 - the printed address is enough
+                pass
 
     config = uvicorn.Config("main:app", host="127.0.0.1", port=port, workers=1, proxy_headers=False,
                             forwarded_allow_ips="", server_header=False, log_level=options.log_level)

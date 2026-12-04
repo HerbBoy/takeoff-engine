@@ -1,0 +1,11 @@
+.git
+**/node_modules
+**/__pycache__
+**/.venv
+backend/static
+**/.DS_Store
+docs/img
+proof/*.log
+backend/.env
+.deps-build.log
+proof/*.strace

@@ -552,7 +552,7 @@ _background_sweeps: set = set()
 async def _start_cloud_backup_scheduler() -> None:
     """The nightly Cloud Backup (paid add-on): a thread that looks every ten minutes and asks the platform nothing unless the
     company is signed in and has the add-on (cloud_backup.tick). Off with OTP_CLOUD_BACKUP_SCHEDULER=0."""
-    if os.getenv("OTP_CLOUD_BACKUP_SCHEDULER", "1") != "0":
+    if os.getenv("OTP_HEADLESS") != "1" and os.getenv("OTP_CLOUD_BACKUP_SCHEDULER", "1") != "0":
         import cloud_backup
         cloud_backup.start_scheduler()
 
@@ -634,6 +634,8 @@ async def _start_background_sweeps() -> None:
     removed = provider_settings.clear_legacy_ai_keys()
     if removed:
         log.warning("removed AI settings the app no longer uses: %s", ", ".join(removed))
+    if os.getenv("OTP_HEADLESS") == "1":
+        return
     # the Inbox's collector (inbox.py): job mail from the connected mailboxes every minute, and what a crash or an outage
     # left unread; with no mailbox connected, each pass does nothing
     import inbox
@@ -815,7 +817,7 @@ app.include_router(_teams_router)
 def _teams_reconnect() -> None:
     """Shared projects reconnect to the Teams relay (each waits quietly while Teams is not paid)."""
     from collab.config import enabled
-    if not enabled():
+    if os.getenv("OTP_HEADLESS") != "1" and not enabled():
         import teams_api
         threading.Thread(target=teams_api.start_all, name="teams-start", daemon=True).start()
 from setup_import import router as _setup_import_router   # company setup: read an old proposal's markups and language
