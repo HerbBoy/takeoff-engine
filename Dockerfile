@@ -1,5 +1,9 @@
 # syntax=docker/dockerfile:1
-FROM node:24-bookworm-slim AS js-deps
+# Base images are pinned by digest so a build from this commit is reproducible. To refresh:
+#   docker buildx imagetools inspect node:24-bookworm-slim     (and python:3.12-slim-bookworm)
+# then replace the sha256 below with the index "Digest:" and note the change in FORK-NOTICE.md.
+# Debian packages (apt-get below) are not version-pinned; see FORK-NOTICE.md.
+FROM node:24-bookworm-slim@sha256:f3690d9da7fcdea20facb2f14f08cbd0f6e442164d8b4bae44f11e850597b48f AS js-deps
 ENV ONNXRUNTIME_NODE_INSTALL_CUDA=skip
 WORKDIR /opt/opentakeoff
 COPY frontend/package*.json frontend/
@@ -15,7 +19,7 @@ RUN target_arch="$(node -p process.arch)" && \
            frontend/node_modules/onnxruntime-node/bin/napi-v6/win32 \
            frontend/node_modules/@napi-rs/canvas-linux-*-musl
 
-FROM python:3.12-slim-bookworm AS runtime
+FROM python:3.12-slim-bookworm@sha256:44cf1793efa7c7a476bb0f2cff81443f4a072c90c1cb127e2924933daa3e8c64 AS runtime
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OTP_HEADLESS=1 \
     OPENTAKEOFF_NO_BROWSER=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
 WORKDIR /opt/opentakeoff
