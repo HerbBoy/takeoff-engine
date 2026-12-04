@@ -1,4 +1,4 @@
-"""Run the local OpenTakeoff service with its MCP transport on standard streams."""
+"""Run takeoff-engine (fork of OpenTakeoff) headless: the local service with its MCP transport on standard streams."""
 import argparse
 from http.client import HTTPConnection
 import json

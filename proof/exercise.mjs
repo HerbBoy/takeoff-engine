@@ -49,7 +49,7 @@ try {
 
   const refusal = await client.callTool({ name: "list_kentucky_tools", arguments: { refresh: true } });
   assert.equal(refusal.isError, true);
-  assert.match(refusal.content[0].text, /disabled in the offline headless fork/);
+  assert.match(refusal.content[0].text, /unavailable in takeoff-engine/);
   const market = await person("/api/marketplace");
   assert.equal(market.status, 403);
   assert.match(market.data.detail, /Plan Indexer are disabled/);
