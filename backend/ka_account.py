@@ -253,7 +253,7 @@ def set_prefs(**changes) -> dict:
 def _http(method: str, url: str, *, form: dict | None = None, body: dict | None = None, token: str = "") -> tuple[int, dict]:
     """(status, json body). Network failures raise AccountError("offline"). Never logs tokens."""
     if os.getenv("OTP_HEADLESS") == "1":
-        raise AccountError("disabled", "Kentucky AI sign-in is disabled in the offline headless fork.")
+        raise AccountError("disabled", "Kentucky AI sign-in is unavailable in takeoff-engine (an offline fork of OpenTakeoff).")
     headers = {"Accept": "application/json", "User-Agent": "opentakeoff-app"}
     data = None
     if form is not None:

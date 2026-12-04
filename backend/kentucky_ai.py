@@ -125,7 +125,7 @@ def can_add_paid() -> bool:
     return bool(_profile().get("can_add_paid"))
 
 
-HEADLESS_MESSAGE = "Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork."
+HEADLESS_MESSAGE = "Kentucky AI hosted services and Plan Indexer are unavailable in takeoff-engine (an offline fork of OpenTakeoff)."
 
 
 class PaidFeatureLocked(Exception):

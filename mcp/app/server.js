@@ -102,7 +102,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
   client ??= new AppClient({ env, fetchImpl });
   kentucky ??= new Kentucky({ env, fetchImpl, app: client, openUrl });
   const headless = env.OTP_HEADLESS === "1";
-  const disabled = "Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork.";
+  const disabled = "Kentucky AI hosted services and Plan Indexer are unavailable in takeoff-engine (an offline fork of OpenTakeoff).";
   const staticTools = headless ? STATIC_TOOLS.filter((t) => !t.name.includes("kentucky")) : STATIC_TOOLS;
   const stages = new StageState(staged);
   // the open-source OpenTakeoff server's tools, with its arguments (oscompat.js): on unless OPENTAKEOFF_LEGACY_TOOLS=0
