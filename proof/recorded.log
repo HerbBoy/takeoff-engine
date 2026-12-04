@@ -1,0 +1,131 @@
+OTP_LOCAL_PORT=8765
+plan index: 1 page reader(s) at once (detected 2.0 vCPU, 1.5 GB)
+INFO:     Started server process [19]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:48886 - "GET /api/mcp/hello HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50256 - "POST /api/mcp/connect HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50268 - "GET /api/mcp/hello HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50280 - "GET /api/mcp/tools HTTP/1.1" 200 OK
+INFO:     127.0.0.1:59750 - "GET /api/mcp/hello HTTP/1.1" 200 OK
+INFO:     127.0.0.1:50280 - "GET /api/mcp/whoami HTTP/1.1" 200 OK
+PASS FastAPI startup and MCP stdio handshake
+chat warm-up: process ready in 37.5 s {'imports_s': 34.32, 'tables_s': 3.21, 'missing': []}
+PASS idle 121 s
+INFO:     127.0.0.1:37856 - "GET /api/marketplace HTTP/1.1" 403 Forbidden
+PASS explicit hosted-service and Marketplace refusal
+INFO:     127.0.0.1:37866 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37858 - "POST /api/mcp/tools/list_projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37884 - "POST /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37870 - "POST /api/mcp/tools/create_project HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37858 - "POST /api/projects/sample-plan-28503f/upload HTTP/1.1" 200 OK
+plan index: sample-plan-28503f — waiting for the project's build lock
+plan index: sample-plan-28503f — listing plan files
+INFO:     127.0.0.1:37894 - "GET /api/projects/sample-plan-28503f/reading/name-sheets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:37870 - "POST /api/mcp/tools/name_sheets HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46596 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46608 - "POST /api/projects/sample-plan-28503f/plan-index/rebuild HTTP/1.1" 402 Payment Required
+INFO:     127.0.0.1:46618 - "POST /api/projects/sample-plan-28503f/canvas/more-doors?sheet=sample-plan.pdf HTTP/1.1" 402 Payment Required
+PASS Plan Indexer and hosted door model refusals
+INFO:     127.0.0.1:46620 - "GET /api/projects/sample-plan-28503f/canvas/sheet-image?sheet=sample-plan.pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_sheet_image HTTP/1.1" 200 OK
+PASS PDF import and PNG render 1400x906
+INFO:     127.0.0.1:46608 - "POST /api/projects/sample-plan-28503f/canvas/confirm-scale HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46622 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46652 - "GET /api/projects/sample-plan-28503f/canvas/sheet-vectors?sheet=sample-plan.pdf&x0=0&y0=0&x1=0.001&y1=0.001 HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46636 - "POST /api/mcp/tools/get_sheet_vectors HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44938 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44940 - "POST /api/projects/sample-plan-28503f/canvas/add-condition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46636 - "POST /api/mcp/tools/add_condition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44948 - "POST /api/projects/sample-plan-28503f/canvas/agent-shapes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/propose_takeoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44956 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44970 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46636 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44976 - "POST /api/projects/sample-plan-28503f/canvas/add-condition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/add_condition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44984 - "POST /api/projects/sample-plan-28503f/canvas/agent-shapes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46636 - "POST /api/mcp/tools/propose_takeoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:44990 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45004 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46636 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45010 - "POST /api/projects/sample-plan-28503f/canvas/add-condition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/add_condition HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45016 - "POST /api/projects/sample-plan-28503f/canvas/agent-shapes HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46636 - "POST /api/mcp/tools/propose_takeoff HTTP/1.1" 200 OK
+INFO:     127.0.0.1:45024 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+PASS scale and quantity tools, 431.39 SF, 27.06 LF, 2 EA
+sheet numbers unavailable for sample-plan-28503f
+Traceback (most recent call last):
+  File "/opt/opentakeoff/backend/main.py", line 11913, in _sheet_numbers_by_key
+    for page, number in plan_index.sheet_numbers(pdir, f.get("sha256")).items():
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 431, in sheet_numbers
+    return {int(p["page"]): p["sheet_no"] for p in (pages_for(project_dir, sha) or []) if p.get("sheet_no")}
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 396, in pages_for
+    plan_reading.require()
+  File "/opt/opentakeoff/backend/plan_reading.py", line 82, in require
+    raise kentucky_ai.PaidFeatureLocked(FEATURE, signed_in=_CACHE["signed_in"])
+kentucky_ai.PaidFeatureLocked: Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork.
+INFO:     127.0.0.1:45032 - "POST /api/projects/sample-plan-28503f/canvas/shape-review HTTP/1.1" 409 Conflict
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/propose_shape_review HTTP/1.1" 200 OK
+sheet numbers unavailable for sample-plan-28503f
+Traceback (most recent call last):
+  File "/opt/opentakeoff/backend/main.py", line 11913, in _sheet_numbers_by_key
+    for page, number in plan_index.sheet_numbers(pdir, f.get("sha256")).items():
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 431, in sheet_numbers
+    return {int(p["page"]): p["sheet_no"] for p in (pages_for(project_dir, sha) or []) if p.get("sheet_no")}
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 396, in pages_for
+    plan_reading.require()
+  File "/opt/opentakeoff/backend/plan_reading.py", line 82, in require
+    raise kentucky_ai.PaidFeatureLocked(FEATURE, signed_in=_CACHE["signed_in"])
+kentucky_ai.PaidFeatureLocked: Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork.
+sheet numbers unavailable for sample-plan-28503f
+Traceback (most recent call last):
+  File "/opt/opentakeoff/backend/main.py", line 11913, in _sheet_numbers_by_key
+    for page, number in plan_index.sheet_numbers(pdir, f.get("sha256")).items():
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 431, in sheet_numbers
+    return {int(p["page"]): p["sheet_no"] for p in (pages_for(project_dir, sha) or []) if p.get("sheet_no")}
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 396, in pages_for
+    plan_reading.require()
+  File "/opt/opentakeoff/backend/plan_reading.py", line 82, in require
+    raise kentucky_ai.PaidFeatureLocked(FEATURE, signed_in=_CACHE["signed_in"])
+kentucky_ai.PaidFeatureLocked: Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork.
+sheet numbers unavailable for sample-plan-28503f
+Traceback (most recent call last):
+  File "/opt/opentakeoff/backend/main.py", line 11913, in _sheet_numbers_by_key
+    for page, number in plan_index.sheet_numbers(pdir, f.get("sha256")).items():
+                        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 431, in sheet_numbers
+    return {int(p["page"]): p["sheet_no"] for p in (pages_for(project_dir, sha) or []) if p.get("sheet_no")}
+                                                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/opt/opentakeoff/backend/plan_index.py", line 396, in pages_for
+    plan_reading.require()
+  File "/opt/opentakeoff/backend/plan_reading.py", line 82, in require
+    raise kentucky_ai.PaidFeatureLocked(FEATURE, signed_in=_CACHE["signed_in"])
+kentucky_ai.PaidFeatureLocked: Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork.
+INFO:     127.0.0.1:34180 - "POST /api/projects/sample-plan-28503f/agent-approvals/approval_7W4XVrHSmmGaj45O0RDrQzmj6OKgMub6/decision HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34192 - "GET /api/projects/sample-plan-28503f/canvas/quantity-check?shape_ids=shp-mx8duge7-655606284f8745f2aa59470d2a5eb6d5%2Cshp-mx8duj3s-da9d3e3799434e92aa71249ae5b5e99c%2Cshp-mx8dum09-5c714fee356e4617bb2457402c7e5ead%2Cshp-mx8dum09-22876bee6fb24d2fbe220919f6ac2d3f HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/verify_takeoff HTTP/1.1" 200 OK
+PASS local HTTP review and commit of four MCP marks
+INFO:     127.0.0.1:34208 - "GET /api/projects/sample-plan-28503f/canvas/annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "POST /api/mcp/tools/get_annotations HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34222 - "GET /api/projects/sample-plan-28503f/canvas/dxf?sheet=sample-plan.pdf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:34218 - "POST /api/mcp/tools/export_dxf HTTP/1.1" 200 OK
+INFO:     127.0.0.1:46586 - "GET /api/projects/sample-plan-28503f/canvas/dxf?sheet=sample-plan.pdf HTTP/1.1" 200 OK
+PASS DXF export (3829 bytes)
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [19]

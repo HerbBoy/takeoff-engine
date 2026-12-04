@@ -1,0 +1,1227 @@
+11    02:43:55.359332 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [...]) = 0
+11    02:43:55.366057 setsockopt(18<UNIX-STREAM:[12081043->12081044]>, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+11    02:43:55.368421 setsockopt(18<UNIX-STREAM:[12081043->12081044]>, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+11    02:43:55.369849 setsockopt(19<UNIX-STREAM:[12081044->12081043]>, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+11    02:43:55.371130 setsockopt(19<UNIX-STREAM:[12081044->12081043]>, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+11    02:43:55.371808 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [...]) = 0
+11    02:43:55.372427 setsockopt(20<UNIX-STREAM:[12081045->12081046]>, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+11    02:43:55.373082 setsockopt(20<UNIX-STREAM:[12081045->12081046]>, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+11    02:43:55.373733 setsockopt(21<UNIX-STREAM:[12081046->12081045]>, SOL_SOCKET, SO_RCVBUF, [65536], 4) = 0
+11    02:43:55.374852 setsockopt(21<UNIX-STREAM:[12081046->12081045]>, SOL_SOCKET, SO_SNDBUF, [65536], 4) = 0
+18    02:43:57.343255 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084720]>
+18    02:43:57.361274 connect(3<TCP:[12084720]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:57.365779 getsockopt(3<TCP:[12084720]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:57.620256 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084721]>
+18    02:43:57.623371 connect(3<TCP:[12084721]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:57.626259 getsockopt(3<TCP:[12084721]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:57.880247 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086768]>
+18    02:43:57.883695 connect(3<TCP:[12086768]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:57.893624 getsockopt(3<TCP:[12086768]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:58.147964 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085698]>
+18    02:43:58.150297 connect(3<TCP:[12085698]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:58.152755 getsockopt(3<TCP:[12085698]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:58.406446 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085699]>
+18    02:43:58.410105 connect(3<TCP:[12085699]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:58.413828 getsockopt(3<TCP:[12085699]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:58.668417 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085700]>
+18    02:43:58.671643 connect(3<TCP:[12085700]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:58.674719 getsockopt(3<TCP:[12085700]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:58.928114 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12083634]>
+18    02:43:58.931250 connect(3<TCP:[12083634]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:58.937108 getsockopt(3<TCP:[12083634]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:59.190824 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085701]>
+18    02:43:59.193063 connect(3<TCP:[12085701]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:59.195191 getsockopt(3<TCP:[12085701]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:59.448017 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085702]>
+18    02:43:59.450126 connect(3<TCP:[12085702]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:59.452161 getsockopt(3<TCP:[12085702]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:43:59.705413 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085703]>
+18    02:43:59.708703 connect(3<TCP:[12085703]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:59.712725 getsockopt(3<TCP:[12085703]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+19    02:43:59.840607 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_IP) = 4<TCP:[12084768]>
+19    02:43:59.843112 setsockopt(4<TCP:[12084768]>, SOL_SOCKET, SO_REUSEADDR, [1], 4) = 0
+19    02:43:59.844854 bind(4<TCP:[12084768]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = 0
+19    02:43:59.847231 getsockname(4<TCP:[127.0.0.1:8765]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:43:59.925275 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [...]) = 0
+19    02:43:59.925584 getsockname(11<UNIX-STREAM:[12087425->12087426]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+19    02:43:59.926065 getsockname(12<UNIX-STREAM:[12087426->12087425]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+18    02:43:59.969057 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081819]>
+18    02:43:59.973511 connect(3<TCP:[12081819]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:43:59.979749 getsockopt(3<TCP:[12081819]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:00.234580 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081080]>
+18    02:44:00.236865 connect(3<TCP:[12081080]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:00.239025 getsockopt(3<TCP:[12081080]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:00.492316 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081082]>
+18    02:44:00.494511 connect(3<TCP:[12081082]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:00.496744 getsockopt(3<TCP:[12081082]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:00.749986 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081083]>
+18    02:44:00.752263 connect(3<TCP:[12081083]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:00.755358 getsockopt(3<TCP:[12081083]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:01.009606 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081084]>
+18    02:44:01.012990 connect(3<TCP:[12081084]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:01.017196 getsockopt(3<TCP:[12081084]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:01.272234 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081085]>
+18    02:44:01.274615 connect(3<TCP:[12081085]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:01.276712 getsockopt(3<TCP:[12081085]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:01.529648 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087440]>
+18    02:44:01.531707 connect(3<TCP:[12087440]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:01.533951 getsockopt(3<TCP:[12087440]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:01.787075 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087441]>
+18    02:44:01.789187 connect(3<TCP:[12087441]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:01.791297 getsockopt(3<TCP:[12087441]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:02.044132 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087442]>
+18    02:44:02.046219 connect(3<TCP:[12087442]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:02.048309 getsockopt(3<TCP:[12087442]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:02.301405 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087444]>
+18    02:44:02.304022 connect(3<TCP:[12087444]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:02.307198 getsockopt(3<TCP:[12087444]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:02.561791 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087445]>
+18    02:44:02.565557 connect(3<TCP:[12087445]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:02.568623 getsockopt(3<TCP:[12087445]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:02.823146 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087446]>
+18    02:44:02.825572 connect(3<TCP:[12087446]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:02.827680 getsockopt(3<TCP:[12087446]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:03.080631 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087447]>
+18    02:44:03.082899 connect(3<TCP:[12087447]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:03.085034 getsockopt(3<TCP:[12087447]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:03.338645 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087448]>
+18    02:44:03.343321 connect(3<TCP:[12087448]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:03.347072 getsockopt(3<TCP:[12087448]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:03.605172 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087449]>
+18    02:44:03.608892 connect(3<TCP:[12087449]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:03.612143 getsockopt(3<TCP:[12087449]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:03.868248 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087450]>
+18    02:44:03.872113 connect(3<TCP:[12087450]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:03.874956 getsockopt(3<TCP:[12087450]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:04.128690 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087451]>
+18    02:44:04.131043 connect(3<TCP:[12087451]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:04.133801 getsockopt(3<TCP:[12087451]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:04.387678 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12087452]>
+18    02:44:04.390544 connect(3<TCP:[12087452]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:04.393275 getsockopt(3<TCP:[12087452]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:04.646600 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081855]>
+18    02:44:04.648907 connect(3<TCP:[12081855]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:04.651251 getsockopt(3<TCP:[12081855]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:04.906929 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081856]>
+18    02:44:04.911230 connect(3<TCP:[12081856]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:04.919196 getsockopt(3<TCP:[12081856]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:05.175940 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085767]>
+18    02:44:05.180498 connect(3<TCP:[12085767]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:05.184495 getsockopt(3<TCP:[12085767]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:05.441126 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085768]>
+18    02:44:05.445025 connect(3<TCP:[12085768]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:05.449790 getsockopt(3<TCP:[12085768]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:05.715178 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084832]>
+18    02:44:05.719568 connect(3<TCP:[12084832]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:05.724421 getsockopt(3<TCP:[12084832]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:05.979113 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084833]>
+18    02:44:05.982857 connect(3<TCP:[12084833]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:05.986273 getsockopt(3<TCP:[12084833]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:06.240321 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084834]>
+18    02:44:06.243665 connect(3<TCP:[12084834]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:06.247013 getsockopt(3<TCP:[12084834]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:06.502324 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084846]>
+18    02:44:06.505853 connect(3<TCP:[12084846]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:06.510222 getsockopt(3<TCP:[12084846]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:06.760584 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084847]>
+18    02:44:06.764240 connect(3<TCP:[12084847]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:06.768049 getsockopt(3<TCP:[12084847]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:07.024943 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084848]>
+18    02:44:07.032526 connect(3<TCP:[12084848]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:07.036871 getsockopt(3<TCP:[12084848]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:07.295372 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084849]>
+18    02:44:07.300609 connect(3<TCP:[12084849]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:07.305297 getsockopt(3<TCP:[12084849]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:07.568501 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085769]>
+18    02:44:07.573469 connect(3<TCP:[12085769]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:07.580566 getsockopt(3<TCP:[12085769]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:07.838353 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085770]>
+18    02:44:07.843120 connect(3<TCP:[12085770]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:07.846654 getsockopt(3<TCP:[12085770]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:08.101397 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085771]>
+18    02:44:08.104938 connect(3<TCP:[12085771]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:08.108503 getsockopt(3<TCP:[12085771]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:08.364523 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085772]>
+18    02:44:08.372089 connect(3<TCP:[12085772]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:08.376664 getsockopt(3<TCP:[12085772]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:08.632217 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085794]>
+18    02:44:08.636949 connect(3<TCP:[12085794]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:08.641409 getsockopt(3<TCP:[12085794]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:08.901746 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085795]>
+18    02:44:08.905711 connect(3<TCP:[12085795]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:08.911623 getsockopt(3<TCP:[12085795]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:09.169117 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085796]>
+18    02:44:09.171757 connect(3<TCP:[12085796]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:09.174514 getsockopt(3<TCP:[12085796]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:09.428041 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085797]>
+18    02:44:09.430841 connect(3<TCP:[12085797]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:09.433530 getsockopt(3<TCP:[12085797]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:09.687921 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085798]>
+18    02:44:09.691805 connect(3<TCP:[12085798]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:09.695069 getsockopt(3<TCP:[12085798]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:09.949595 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085799]>
+18    02:44:09.952812 connect(3<TCP:[12085799]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:09.955798 getsockopt(3<TCP:[12085799]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:10.210400 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12084885]>
+18    02:44:10.213666 connect(3<TCP:[12084885]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:10.217008 getsockopt(3<TCP:[12084885]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:10.472022 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085805]>
+18    02:44:10.475694 connect(3<TCP:[12085805]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:10.480175 getsockopt(3<TCP:[12085805]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:10.736667 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085806]>
+18    02:44:10.738998 connect(3<TCP:[12085806]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:10.743125 getsockopt(3<TCP:[12085806]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:10.998188 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085807]>
+18    02:44:11.001480 connect(3<TCP:[12085807]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:11.011482 getsockopt(3<TCP:[12085807]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:11.266993 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085808]>
+18    02:44:11.271005 connect(3<TCP:[12085808]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:11.275055 getsockopt(3<TCP:[12085808]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:11.531060 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081892]>
+18    02:44:11.534248 connect(3<TCP:[12081892]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:11.536981 getsockopt(3<TCP:[12081892]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:11.793002 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085809]>
+18    02:44:11.797190 connect(3<TCP:[12085809]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:11.800776 getsockopt(3<TCP:[12085809]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:12.055395 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085810]>
+18    02:44:12.058691 connect(3<TCP:[12085810]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:12.061995 getsockopt(3<TCP:[12085810]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:12.333039 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085811]>
+18    02:44:12.339040 connect(3<TCP:[12085811]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:12.353735 getsockopt(3<TCP:[12085811]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:12.608549 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085812]>
+18    02:44:12.615763 connect(3<TCP:[12085812]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:12.621867 getsockopt(3<TCP:[12085812]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:12.876829 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081893]>
+18    02:44:12.881768 connect(3<TCP:[12081893]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:12.887235 getsockopt(3<TCP:[12081893]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:13.141705 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081894]>
+18    02:44:13.145138 connect(3<TCP:[12081894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:13.148133 getsockopt(3<TCP:[12081894]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:13.404925 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081895]>
+18    02:44:13.412147 connect(3<TCP:[12081895]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:13.417873 getsockopt(3<TCP:[12081895]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:13.673189 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081896]>
+18    02:44:13.676495 connect(3<TCP:[12081896]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:13.680795 getsockopt(3<TCP:[12081896]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:13.936662 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081897]>
+18    02:44:13.940105 connect(3<TCP:[12081897]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:13.943814 getsockopt(3<TCP:[12081897]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:14.198232 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081898]>
+18    02:44:14.202546 connect(3<TCP:[12081898]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:14.210089 getsockopt(3<TCP:[12081898]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:14.467185 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081899]>
+18    02:44:14.471651 connect(3<TCP:[12081899]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:14.474867 getsockopt(3<TCP:[12081899]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:14.729623 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081900]>
+18    02:44:14.733608 connect(3<TCP:[12081900]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:14.736965 getsockopt(3<TCP:[12081900]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:14.993407 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12085838]>
+18    02:44:14.999376 connect(3<TCP:[12085838]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:15.006802 getsockopt(3<TCP:[12085838]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:15.263357 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081901]>
+18    02:44:15.267099 connect(3<TCP:[12081901]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:15.269426 getsockopt(3<TCP:[12081901]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:15.522718 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086889]>
+18    02:44:15.525576 connect(3<TCP:[12086889]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:15.528552 getsockopt(3<TCP:[12086889]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:15.782690 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086890]>
+18    02:44:15.785650 connect(3<TCP:[12086890]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:15.789402 getsockopt(3<TCP:[12086890]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:16.048077 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086891]>
+18    02:44:16.054136 connect(3<TCP:[12086891]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:16.062745 getsockopt(3<TCP:[12086891]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:16.319586 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081903]>
+18    02:44:16.322071 connect(3<TCP:[12081903]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:16.325525 getsockopt(3<TCP:[12081903]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:16.579436 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081904]>
+18    02:44:16.583465 connect(3<TCP:[12081904]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:16.585998 getsockopt(3<TCP:[12081904]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:16.842890 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081905]>
+18    02:44:16.846542 connect(3<TCP:[12081905]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:16.849786 getsockopt(3<TCP:[12081905]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:17.104066 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081919]>
+18    02:44:17.107953 connect(3<TCP:[12081919]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:17.112057 getsockopt(3<TCP:[12081919]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:17.368186 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081920]>
+18    02:44:17.371195 connect(3<TCP:[12081920]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:17.374598 getsockopt(3<TCP:[12081920]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:17.632207 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086893]>
+18    02:44:17.635010 connect(3<TCP:[12086893]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:17.638748 getsockopt(3<TCP:[12086893]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:17.894228 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086894]>
+18    02:44:17.904575 connect(3<TCP:[12086894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:17.915173 getsockopt(3<TCP:[12086894]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:18.170012 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12081921]>
+18    02:44:18.173180 connect(3<TCP:[12081921]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:18.182402 getsockopt(3<TCP:[12081921]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:18.439931 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086895]>
+18    02:44:18.447317 connect(3<TCP:[12086895]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:18.453974 getsockopt(3<TCP:[12086895]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:18.714457 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086896]>
+18    02:44:18.723373 connect(3<TCP:[12086896]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:18.733503 getsockopt(3<TCP:[12086896]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:18.995749 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12088325]>
+18    02:44:18.999219 connect(3<TCP:[12088325]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:19.002993 getsockopt(3<TCP:[12088325]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:19.257887 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12088334]>
+18    02:44:19.261422 connect(3<TCP:[12088334]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:19.264889 getsockopt(3<TCP:[12088334]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:19.519175 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12088335]>
+18    02:44:19.523812 connect(3<TCP:[12088335]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:19.526515 getsockopt(3<TCP:[12088335]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+19    02:44:19.543030 socketpair(AF_UNIX, SOCK_STREAM|SOCK_CLOEXEC, 0, [...]) = 0
+19    02:44:19.543845 getsockname(13<UNIX-STREAM:[12083762->12083763]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+19    02:44:19.544487 getsockname(14<UNIX-STREAM:[12083763->12083762]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+20    02:44:19.554239 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+18    02:44:19.784475 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086898]>
+18    02:44:19.788539 connect(3<TCP:[12086898]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:19.793147 getsockopt(3<TCP:[12086898]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:20.049385 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12088341]>
+18    02:44:20.052808 connect(3<TCP:[12088341]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:20.057681 getsockopt(3<TCP:[12088341]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+18    02:44:20.313851 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12083767]>
+18    02:44:20.317885 connect(3<TCP:[12083767]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:20.322762 getsockopt(3<TCP:[12083767]>, SOL_SOCKET, SO_ERROR, [ECONNREFUSED], [4]) = 0
+26    02:44:20.393079 +++ exited with 0 +++
+20    02:44:20.394176 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+20    02:44:20.395769 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+19    02:44:20.395866 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=26, si_uid=10001, si_status=0, si_utime=0, si_stime=0} ---
+19    02:44:20.517740 listen(4<TCP:[127.0.0.1:8765]>, 2048) = 0
+18    02:44:20.577146 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12083768]>
+18    02:44:20.581597 connect(3<TCP:[12083768]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:44:20.584824 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>
+18    02:44:20.587735 getsockopt(3<TCP:[127.0.0.1:48886->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:44:20.590350 setsockopt(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+18    02:44:20.590497 <... getsockopt resumed>[0], [4]) = 0
+18    02:44:20.590793 setsockopt(3<TCP:[127.0.0.1:48886->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:44:20.591298 <... setsockopt resumed>) = 0
+18    02:44:20.591749 sendto(3<TCP:[127.0.0.1:48886->127.0.0.1:8765]>, ""..., 165, 0, NULL, 0) = 165
+19    02:44:20.592178 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:20.592668 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(48886), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:20.593512 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:20.593934 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:20.594974 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:44:20.597525 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:20.598551 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:48886]>, {sa_family=AF_INET, sin_port=htons(48886), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+18    02:44:21.251142 recvfrom(3<TCP:[127.0.0.1:48886->127.0.0.1:8765]>, ""..., 8192, 0, NULL, NULL) = 743
+18    02:44:21.259717 recvfrom(3<TCP:[127.0.0.1:48886->127.0.0.1:8765]>, ""..., 8192, 0, NULL, NULL) = 46
+18    02:44:21.262669 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 3<TCP:[12086912]>
+18    02:44:21.266041 connect(3<TCP:[12086912]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+18    02:44:21.280089 getsockopt(3<TCP:[127.0.0.1:50256->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:44:21.282339 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>
+18    02:44:21.285517 <... getsockopt resumed>[0], [4]) = 0
+19    02:44:21.285848 setsockopt(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+18    02:44:21.285961 setsockopt(3<TCP:[127.0.0.1:50256->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:44:21.286502 <... setsockopt resumed>) = 0
+18    02:44:21.286587 <... setsockopt resumed>) = 0
+19    02:44:21.287988 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>,  <unfinished ...>
+18    02:44:21.288105 sendto(3<TCP:[127.0.0.1:50256->127.0.0.1:8765]>, ""..., 187, 0, NULL, 0) = 187
+19    02:44:21.288670 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:21.289004 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, {sa_family=AF_INET, sin_port=htons(50256), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:21.289757 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:21.290355 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:21.292199 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:44:21.293078 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:21.297184 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:50256]>, {sa_family=AF_INET, sin_port=htons(50256), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+18    02:44:21.910232 recvfrom(3<TCP:[127.0.0.1:50256->127.0.0.1:8765]>, ""..., 8192, 0, NULL, NULL) = 744
+18    02:44:21.920795 recvfrom(3<TCP:[127.0.0.1:50256->127.0.0.1:8765]>, ""..., 8192, 0, NULL, NULL) = 245
+30    02:44:22.072087 getsockname(0<UNIX-STREAM:[12081044->12081043]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+30    02:44:22.072953 getsockopt(0<UNIX-STREAM:[12081044->12081043]>, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+30    02:44:22.075577 getsockname(1<UNIX-STREAM:[12081046->12081045]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+30    02:44:22.075881 getsockopt(1<UNIX-STREAM:[12081046->12081045]>, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+30    02:44:22.449183 getsockname(1<UNIX-STREAM:[12081046->12081045]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+30    02:44:22.449729 getsockopt(1<UNIX-STREAM:[12081046->12081045]>, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+30    02:44:22.461534 getsockname(1<UNIX-STREAM:[12081046->12081045]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+30    02:44:22.462064 getsockopt(1<UNIX-STREAM:[12081046->12081045]>, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+30    02:44:22.465734 getsockname(0<UNIX-STREAM:[12081044->12081043]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+30    02:44:22.466438 getsockopt(0<UNIX-STREAM:[12081044->12081043]>, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+30    02:44:22.468441 getsockname(0<UNIX-STREAM:[12081044->12081043]>, {sa_family=AF_UNIX}, [128 => 2]) = 0
+30    02:44:22.468933 getsockopt(0<UNIX-STREAM:[12081044->12081043]>, SOL_SOCKET, SO_TYPE, [1], [4]) = 0
+37    02:44:24.573905 +++ exited with 0 +++
+30    02:44:27.292776 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 18<TCP:[12086918]>
+30    02:44:27.299132 setsockopt(18<TCP:[12086918]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:44:27.302459 setsockopt(18<TCP:[12086918]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:44:27.305748 setsockopt(18<TCP:[12086918]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:44:27.308759 setsockopt(18<TCP:[12086918]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:44:27.313595 setsockopt(18<TCP:[12086918]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:44:27.316387 connect(18<TCP:[12086918]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:44:27.319358 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>
+19    02:44:27.324039 setsockopt(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:44:27.324469 getsockopt(18<TCP:[127.0.0.1:50268->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+30    02:44:27.331052 setsockopt(18<TCP:[127.0.0.1:50268->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:44:27.331824 setsockopt(18<TCP:[127.0.0.1:50268->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:44:27.332692 setsockopt(18<TCP:[127.0.0.1:50268->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:44:27.333465 setsockopt(18<TCP:[127.0.0.1:50268->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:44:27.334516 setsockopt(18<TCP:[127.0.0.1:50268->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:44:27.346687 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.349035 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(50268), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.350415 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.351264 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.353656 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:44:27.355960 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.357146 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:50268]>, {sa_family=AF_INET, sin_port=htons(50268), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+30    02:44:27.456774 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12082877]>
+30    02:44:27.459563 setsockopt(19<TCP:[12082877]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:44:27.462283 setsockopt(19<TCP:[12082877]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:44:27.465037 setsockopt(19<TCP:[12082877]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:44:27.468060 setsockopt(19<TCP:[12082877]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:44:27.471477 setsockopt(19<TCP:[12082877]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:44:27.474183 connect(19<TCP:[12082877]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+30    02:44:27.479331 getsockopt(19<TCP:[127.0.0.1:50280->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+30    02:44:27.482729 setsockopt(19<TCP:[127.0.0.1:50280->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:44:27.483635 setsockopt(19<TCP:[127.0.0.1:50280->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:44:27.484133 setsockopt(19<TCP:[127.0.0.1:50280->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4 <unfinished ...>
+19    02:44:27.484244 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+30    02:44:27.484568 <... setsockopt resumed>) = 0
+30    02:44:27.484831 setsockopt(19<TCP:[127.0.0.1:50280->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:44:27.485517 setsockopt(19<TCP:[127.0.0.1:50280->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:44:27.487802 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>
+19    02:44:27.490896 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:44:27.498504 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.499082 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(50280), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.499910 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.500424 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.501850 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:44:27.502603 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:27.503688 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:50280]>, {sa_family=AF_INET, sin_port=htons(50280), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+30    02:44:34.530728 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 18<TCP:[12086963]>
+30    02:44:34.535708 setsockopt(18<TCP:[12086963]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:44:34.538995 setsockopt(18<TCP:[12086963]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:44:34.542036 setsockopt(18<TCP:[12086963]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:44:34.546408 setsockopt(18<TCP:[12086963]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:44:34.549298 setsockopt(18<TCP:[12086963]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:44:34.552042 connect(18<TCP:[12086963]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:44:34.557390 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>
+19    02:44:34.560599 setsockopt(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:44:34.562227 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:34.562587 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>,  <unfinished ...>
+30    02:44:34.562686 getsockopt(18<TCP:[127.0.0.1:59750->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:44:34.565056 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(59750), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:44:34.565404 <... getsockopt resumed>[0], [4]) = 0
+19    02:44:34.565484 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>,  <unfinished ...>
+30    02:44:34.565682 setsockopt(18<TCP:[127.0.0.1:59750->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:44:34.565724 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:44:34.565943 <... setsockopt resumed>) = 0
+19    02:44:34.566076 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>,  <unfinished ...>
+30    02:44:34.566176 setsockopt(18<TCP:[127.0.0.1:59750->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+19    02:44:34.566737 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:44:34.566888 setsockopt(18<TCP:[127.0.0.1:59750->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:44:34.567448 setsockopt(18<TCP:[127.0.0.1:59750->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+19    02:44:34.568318 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>,  <unfinished ...>
+30    02:44:34.568397 setsockopt(18<TCP:[127.0.0.1:59750->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:44:34.568928 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:44:34.570253 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:44:34.573834 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:59750]>, {sa_family=AF_INET, sin_port=htons(59750), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+24    02:44:44.118268 +++ exited with 0 +++
+22    02:44:44.543379 +++ exited with 0 +++
+23    02:44:44.544740 +++ exited with 0 +++
+28    02:44:57.970027 +++ exited with 0 +++
+43    02:45:07.302339 +++ exited with 0 +++
+21    02:45:07.834635 +++ exited with 0 +++
+44    02:46:13.305826 +++ exited with 0 +++
+11    02:46:36.533414 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12094749]>
+11    02:46:36.540580 setsockopt(19<TCP:[12094749]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+11    02:46:36.546194 setsockopt(19<TCP:[12094749]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+11    02:46:36.548643 setsockopt(19<TCP:[12094749]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+11    02:46:36.553634 setsockopt(19<TCP:[12094749]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+11    02:46:36.557351 setsockopt(19<TCP:[12094749]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+11    02:46:36.560316 connect(19<TCP:[12094749]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:36.575396 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>
+19    02:46:36.579837 setsockopt(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:36.581093 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:36.581737 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(37856), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:36.582172 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:36.583729 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:36.584210 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:36.584884 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:36.586398 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:37856]>, {sa_family=AF_INET, sin_port=htons(37856), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+11    02:46:36.597032 getsockopt(19<TCP:[127.0.0.1:37856->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+11    02:46:36.600238 setsockopt(19<TCP:[127.0.0.1:37856->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+11    02:46:36.604663 setsockopt(19<TCP:[127.0.0.1:37856->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+11    02:46:36.605623 setsockopt(19<TCP:[127.0.0.1:37856->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+11    02:46:36.606482 setsockopt(19<TCP:[127.0.0.1:37856->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+11    02:46:36.608342 setsockopt(19<TCP:[127.0.0.1:37856->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+47    02:46:36.611284 +++ exited with 0 +++
+30    02:46:37.535181 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 18<TCP:[12088289]>
+30    02:46:37.538661 setsockopt(18<TCP:[12088289]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:46:37.541233 setsockopt(18<TCP:[12088289]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:46:37.543697 setsockopt(18<TCP:[12088289]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:46:37.546602 setsockopt(18<TCP:[12088289]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:46:37.549813 setsockopt(18<TCP:[12088289]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:46:37.551971 connect(18<TCP:[12088289]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:37.555185 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>
+19    02:46:37.559007 setsockopt(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+30    02:46:37.559215 getsockopt(18<TCP:[127.0.0.1:37858->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:37.561417 <... setsockopt resumed>) = 0
+30    02:46:37.561645 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:37.561821 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>,  <unfinished ...>
+30    02:46:37.562004 setsockopt(18<TCP:[127.0.0.1:37858->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:46:37.562077 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:37.562319 <... setsockopt resumed>) = 0
+19    02:46:37.562376 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>,  <unfinished ...>
+30    02:46:37.562800 setsockopt(18<TCP:[127.0.0.1:37858->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4 <unfinished ...>
+19    02:46:37.562878 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(37858), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:37.563127 <... setsockopt resumed>) = 0
+19    02:46:37.563181 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>,  <unfinished ...>
+30    02:46:37.563390 setsockopt(18<TCP:[127.0.0.1:37858->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4 <unfinished ...>
+19    02:46:37.563900 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:37.563972 <... setsockopt resumed>) = 0
+19    02:46:37.564494 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>,  <unfinished ...>
+30    02:46:37.564567 setsockopt(18<TCP:[127.0.0.1:37858->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4 <unfinished ...>
+19    02:46:37.565091 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:37.565186 <... setsockopt resumed>) = 0
+19    02:46:37.565269 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>,  <unfinished ...>
+30    02:46:37.565350 setsockopt(18<TCP:[127.0.0.1:37858->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:46:37.565860 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:37.566142 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:37.566766 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:37858]>, {sa_family=AF_INET, sin_port=htons(37858), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:38.444178 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 18<TCP:[12090737]>
+48    02:46:38.447099 connect(18<TCP:[12090737]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:38.449734 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>
+48    02:46:38.451969 getsockopt(18<TCP:[127.0.0.1:37866->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:38.453699 setsockopt(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+48    02:46:38.453783 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:38.453974 <... setsockopt resumed>) = 0
+48    02:46:38.455134 setsockopt(18<TCP:[127.0.0.1:37866->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:38.456975 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.457541 getpeername(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(37866), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.458161 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.458524 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.459499 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:38.459906 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.460846 getpeername(22<TCP:[127.0.0.1:8765->127.0.0.1:37866]>, {sa_family=AF_INET, sin_port=htons(37866), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:38.461933 sendto(18<TCP:[127.0.0.1:37866->127.0.0.1:8765]>, ""..., 276, 0, NULL, 0) = 276
+48    02:46:38.752217 recvfrom(18<TCP:[127.0.0.1:37866->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 742
+48    02:46:38.764416 recvfrom(18<TCP:[127.0.0.1:37866->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 2
+30    02:46:38.836572 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12088298]>
+30    02:46:38.838710 setsockopt(19<TCP:[12088298]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:46:38.840637 setsockopt(19<TCP:[12088298]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:46:38.842577 setsockopt(19<TCP:[12088298]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:46:38.844520 setsockopt(19<TCP:[12088298]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:46:38.846544 setsockopt(19<TCP:[12088298]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:46:38.848660 connect(19<TCP:[12088298]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:38.851859 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>
+19    02:46:38.854094 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:38.854807 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.855191 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>, {sa_family=AF_INET, sin_port=htons(37870), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.855709 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>,  <unfinished ...>
+30    02:46:38.855774 getsockopt(19<TCP:[127.0.0.1:37870->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:38.857391 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:38.857533 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:38.857596 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>,  <unfinished ...>
+30    02:46:38.857755 setsockopt(19<TCP:[127.0.0.1:37870->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:46:38.857818 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:38.857903 <... setsockopt resumed>) = 0
+30    02:46:38.858036 setsockopt(19<TCP:[127.0.0.1:37870->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4 <unfinished ...>
+19    02:46:38.858099 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>,  <unfinished ...>
+30    02:46:38.858167 <... setsockopt resumed>) = 0
+30    02:46:38.858428 setsockopt(19<TCP:[127.0.0.1:37870->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4 <unfinished ...>
+19    02:46:38.858614 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+30    02:46:38.858701 <... setsockopt resumed>) = 0
+30    02:46:38.858876 setsockopt(19<TCP:[127.0.0.1:37870->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4 <unfinished ...>
+19    02:46:38.858940 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>,  <unfinished ...>
+30    02:46:38.858999 <... setsockopt resumed>) = 0
+19    02:46:38.859049 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:38.859107 setsockopt(19<TCP:[127.0.0.1:37870->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4 <unfinished ...>
+19    02:46:38.859173 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:37870]>,  <unfinished ...>
+30    02:46:38.859231 <... setsockopt resumed>) = 0
+19    02:46:38.859283 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(37870), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:38.975064 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 19<TCP:[12090738]>
+48    02:46:38.977375 connect(19<TCP:[12090738]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:38.979953 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+48    02:46:38.980177 getsockopt(19<TCP:[127.0.0.1:37884->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:38.981838 <... accept4 resumed>) = 20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>
+48    02:46:38.983344 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:38.983614 setsockopt(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+48    02:46:38.984958 setsockopt(19<TCP:[127.0.0.1:37884->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:38.986794 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.987160 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(37884), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.987557 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.988058 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.989050 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:38.989638 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:38.990476 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:37884]>, {sa_family=AF_INET, sin_port=htons(37884), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:38.990863 sendto(19<TCP:[127.0.0.1:37884->127.0.0.1:8765]>, ""..., 388, 0, NULL, 0) = 388
+48    02:46:38.991684 sendto(19<TCP:[127.0.0.1:37884->127.0.0.1:8765]>, ""..., 192, 0, NULL, 0) = 192
+48    02:46:39.056182 recvfrom(19<TCP:[127.0.0.1:37884->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:39.060968 recvfrom(19<TCP:[127.0.0.1:37884->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 894
+49    02:46:39.863578 +++ exited with 0 +++
+51    02:46:40.160945 +++ exited with 0 +++
+45    02:46:40.514126 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 19<TCP:[12094789]>
+45    02:46:40.518636 connect(19<TCP:[12094789]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:40.522512 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>
+19    02:46:40.525480 setsockopt(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:40.527193 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:40.527701 getpeername(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(37894), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:40.528308 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:40.529446 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:40.530748 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:40.531265 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:40.535929 getpeername(22<TCP:[127.0.0.1:8765->127.0.0.1:37894]>, {sa_family=AF_INET, sin_port=htons(37894), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+45    02:46:40.541578 getsockopt(19<TCP:[127.0.0.1:37894->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+45    02:46:40.548427 setsockopt(19<TCP:[127.0.0.1:37894->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+45    02:46:40.550124 sendto(19<TCP:[127.0.0.1:37894->127.0.0.1:8765]>, ""..., 315, 0, NULL, 0) = 315
+60    02:46:44.963728 +++ exited with 0 +++
+61    02:46:45.030144 +++ exited with 0 +++
+62    02:46:45.033040 +++ exited with 0 +++
+56    02:46:45.157182 +++ exited with 0 +++
+58    02:46:45.157412 +++ exited with 0 +++
+57    02:46:45.157812 +++ exited with 0 +++
+55    02:46:45.157964 +++ exited with 0 +++
+54    02:46:45.160938 +++ exited with 0 +++
+65    02:46:45.177575 +++ exited with 0 +++
+66    02:46:45.177772 +++ exited with 0 +++
+64    02:46:45.182208 +++ exited with 0 +++
+63    02:46:45.182632 +++ exited with 0 +++
+59    02:46:45.189778 +++ exited with 0 +++
+53    02:46:45.197214 +++ exited with 0 +++
+50    02:46:45.197561 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=53, si_uid=10001, si_status=0, si_utime=120 /* 1.20 s */, si_stime=135 /* 1.35 s */} ---
+45    02:46:45.339460 recvfrom(19<TCP:[127.0.0.1:37894->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+45    02:46:45.364873 recvfrom(19<TCP:[127.0.0.1:37894->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 480
+30    02:46:45.655054 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 18<TCP:[12092649]>
+30    02:46:45.659075 setsockopt(18<TCP:[12092649]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:46:45.661871 setsockopt(18<TCP:[12092649]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:46:45.664657 setsockopt(18<TCP:[12092649]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:46:45.668143 setsockopt(18<TCP:[12092649]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:46:45.670787 setsockopt(18<TCP:[12092649]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:46:45.677856 connect(18<TCP:[12092649]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:45.682871 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>
+19    02:46:45.687296 setsockopt(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+30    02:46:45.688861 getsockopt(18<TCP:[127.0.0.1:46586->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:45.691927 <... setsockopt resumed>) = 0
+30    02:46:45.692169 <... getsockopt resumed>[0], [4]) = 0
+30    02:46:45.692914 setsockopt(18<TCP:[127.0.0.1:46586->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:46:45.693629 setsockopt(18<TCP:[127.0.0.1:46586->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:46:45.694242 setsockopt(18<TCP:[127.0.0.1:46586->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:46:45.694895 setsockopt(18<TCP:[127.0.0.1:46586->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:46:45.696015 setsockopt(18<TCP:[127.0.0.1:46586->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:46:45.700167 getsockname(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:45.701045 getpeername(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(46586), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:45.701612 getsockname(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:45.701958 getsockname(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:45.704093 getsockname(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:45.710190 getsockname(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:45.711397 getpeername(19<TCP:[127.0.0.1:8765->127.0.0.1:46586]>, {sa_family=AF_INET, sin_port=htons(46586), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+42    02:46:46.054373 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 15<TCP:[12089115]>
+42    02:46:46.063060 connect(15<TCP:[12089115]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:46.066201 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>
+42    02:46:46.068693 getsockopt(15<TCP:[127.0.0.1:46596->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:46.070425 setsockopt(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+42    02:46:46.071349 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:46.071859 getsockname(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.072205 getpeername(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(46596), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.072785 getsockname(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.073159 getsockname(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.074964 getsockname(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+42    02:46:46.077540 setsockopt(15<TCP:[127.0.0.1:46596->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:46.079487 getsockname(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.081842 getpeername(21<TCP:[127.0.0.1:8765->127.0.0.1:46596]>, {sa_family=AF_INET, sin_port=htons(46596), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+42    02:46:46.086589 sendto(15<TCP:[127.0.0.1:46596->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0) = 314
+42    02:46:46.202340 recvfrom(15<TCP:[127.0.0.1:46596->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+42    02:46:46.215336 recvfrom(15<TCP:[127.0.0.1:46596->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 119
+11    02:46:46.435198 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12095510]>
+11    02:46:46.438120 setsockopt(19<TCP:[12095510]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+11    02:46:46.440193 setsockopt(19<TCP:[12095510]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+11    02:46:46.442893 setsockopt(19<TCP:[12095510]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+11    02:46:46.445811 setsockopt(19<TCP:[12095510]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+11    02:46:46.447960 setsockopt(19<TCP:[12095510]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+11    02:46:46.451526 connect(19<TCP:[12095510]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:46.454321 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>
+19    02:46:46.457025 setsockopt(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:46.458344 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.458997 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>, {sa_family=AF_INET, sin_port=htons(46608), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.459422 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>,  <unfinished ...>
+11    02:46:46.459567 getsockopt(19<TCP:[127.0.0.1:46608->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:46.462254 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+11    02:46:46.462492 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:46.462586 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>,  <unfinished ...>
+11    02:46:46.462786 setsockopt(19<TCP:[127.0.0.1:46608->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:46:46.462871 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+11    02:46:46.463084 <... setsockopt resumed>) = 0
+11    02:46:46.463649 setsockopt(19<TCP:[127.0.0.1:46608->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+19    02:46:46.464152 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>,  <unfinished ...>
+11    02:46:46.464734 setsockopt(19<TCP:[127.0.0.1:46608->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4 <unfinished ...>
+19    02:46:46.464880 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+11    02:46:46.465100 <... setsockopt resumed>) = 0
+11    02:46:46.465424 setsockopt(19<TCP:[127.0.0.1:46608->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+11    02:46:46.466177 setsockopt(19<TCP:[127.0.0.1:46608->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:46:46.467493 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.469300 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:46608]>, {sa_family=AF_INET, sin_port=htons(46608), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+11    02:46:46.757825 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 21<TCP:[12095511]>
+11    02:46:46.761054 setsockopt(21<TCP:[12095511]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+11    02:46:46.763899 setsockopt(21<TCP:[12095511]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+11    02:46:46.768067 setsockopt(21<TCP:[12095511]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+11    02:46:46.772137 setsockopt(21<TCP:[12095511]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+11    02:46:46.774820 setsockopt(21<TCP:[12095511]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+11    02:46:46.777876 connect(21<TCP:[12095511]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+11    02:46:46.783910 getsockopt(21<TCP:[127.0.0.1:46618->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+11    02:46:46.788635 setsockopt(21<TCP:[127.0.0.1:46618->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+11    02:46:46.789116 setsockopt(21<TCP:[127.0.0.1:46618->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+11    02:46:46.789805 setsockopt(21<TCP:[127.0.0.1:46618->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+11    02:46:46.790308 setsockopt(21<TCP:[127.0.0.1:46618->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4 <unfinished ...>
+19    02:46:46.790395 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+11    02:46:46.790484 <... setsockopt resumed>) = 0
+11    02:46:46.790894 setsockopt(21<TCP:[127.0.0.1:46618->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4 <unfinished ...>
+19    02:46:46.791026 <... accept4 resumed>) = 25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>
+11    02:46:46.793572 <... setsockopt resumed>) = 0
+19    02:46:46.794082 setsockopt(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:46.796233 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.796833 getpeername(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(46618), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.797435 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.798129 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.799262 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:46.801615 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:46.802174 getpeername(25<TCP:[127.0.0.1:8765->127.0.0.1:46618]>, {sa_family=AF_INET, sin_port=htons(46618), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:47.526149 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 15<TCP:[12092686]>
+46    02:46:47.529748 connect(15<TCP:[12092686]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:47.533479 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+46    02:46:47.533616 getsockopt(15<TCP:[127.0.0.1:46620->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:47.535298 <... accept4 resumed>) = 22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>
+46    02:46:47.537800 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:47.538149 setsockopt(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+46    02:46:47.541747 setsockopt(15<TCP:[127.0.0.1:46620->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:47.546268 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:47.548136 getpeername(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(46620), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:47.549421 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:47.551245 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:47.553076 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:47.556897 getsockname(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:47.557984 getpeername(22<TCP:[127.0.0.1:8765->127.0.0.1:46620]>, {sa_family=AF_INET, sin_port=htons(46620), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:47.561666 sendto(15<TCP:[127.0.0.1:46620->127.0.0.1:8765]>, ""..., 336, 0, NULL, 0) = 336
+50    02:46:48.844372 +++ exited with 0 +++
+46    02:46:48.860583 recvfrom(15<TCP:[127.0.0.1:46620->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 928
+46    02:46:48.870086 recvfrom(15<TCP:[127.0.0.1:46620->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 25167
+46    02:46:49.685800 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 15<TCP:[12092708]>
+46    02:46:49.689666 connect(15<TCP:[12092708]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+46    02:46:49.698224 getsockopt(15<TCP:[127.0.0.1:46622->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+46    02:46:49.704194 setsockopt(15<TCP:[127.0.0.1:46622->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:46:49.704294 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+46    02:46:49.704669 <... setsockopt resumed>) = 0
+19    02:46:49.704749 <... accept4 resumed>) = 23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>
+19    02:46:49.707484 setsockopt(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:49.709359 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:49.710557 getpeername(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, {sa_family=AF_INET, sin_port=htons(46622), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:49.711321 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:49.713195 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:49.716789 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:49.721693 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+46    02:46:49.738882 sendto(15<TCP:[127.0.0.1:46622->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0 <unfinished ...>
+19    02:46:49.739046 getpeername(23<TCP:[127.0.0.1:8765->127.0.0.1:46622]>,  <unfinished ...>
+46    02:46:49.739852 <... sendto resumed>) = 314
+19    02:46:49.739950 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(46622), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:49.943310 recvfrom(15<TCP:[127.0.0.1:46622->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+46    02:46:49.953627 recvfrom(15<TCP:[127.0.0.1:46622->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 368
+30    02:46:50.123768 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12090805]>
+30    02:46:50.128413 setsockopt(19<TCP:[12090805]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:46:50.131598 setsockopt(19<TCP:[12090805]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:46:50.134341 setsockopt(19<TCP:[12090805]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:46:50.137171 setsockopt(19<TCP:[12090805]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:46:50.139624 setsockopt(19<TCP:[12090805]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:46:50.143010 connect(19<TCP:[12090805]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:50.147637 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>
+30    02:46:50.151146 getsockopt(19<TCP:[127.0.0.1:46636->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:50.153927 setsockopt(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+30    02:46:50.154177 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:50.154272 <... setsockopt resumed>) = 0
+30    02:46:50.156204 setsockopt(19<TCP:[127.0.0.1:46636->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:46:50.156532 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>,  <unfinished ...>
+30    02:46:50.156710 <... setsockopt resumed>) = 0
+30    02:46:50.156985 setsockopt(19<TCP:[127.0.0.1:46636->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:46:50.157420 setsockopt(19<TCP:[127.0.0.1:46636->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+19    02:46:50.157803 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:50.157945 setsockopt(19<TCP:[127.0.0.1:46636->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+19    02:46:50.158249 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>,  <unfinished ...>
+30    02:46:50.158448 setsockopt(19<TCP:[127.0.0.1:46636->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4 <unfinished ...>
+19    02:46:50.158574 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(46636), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:46:50.158825 <... setsockopt resumed>) = 0
+19    02:46:50.159009 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.159730 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.160520 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:50.161069 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.162368 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:46636]>, {sa_family=AF_INET, sin_port=htons(46636), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:50.401779 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 18<TCP:[12089751]>
+46    02:46:50.406670 connect(18<TCP:[12089751]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:50.410497 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+46    02:46:50.410680 getsockopt(18<TCP:[127.0.0.1:46652->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:50.412718 <... accept4 resumed>) = 20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>
+46    02:46:50.415387 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:50.415752 setsockopt(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:50.416944 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.417391 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(46652), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.417972 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.418902 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.420670 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:50.421237 setsockopt(18<TCP:[127.0.0.1:46652->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:50.423109 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.425051 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:46652]>, {sa_family=AF_INET, sin_port=htons(46652), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:50.426811 sendto(18<TCP:[127.0.0.1:46652->127.0.0.1:8765]>, ""..., 366, 0, NULL, 0) = 366
+46    02:46:50.604991 recvfrom(18<TCP:[127.0.0.1:46652->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 1012
+48    02:46:50.967040 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 21<TCP:[12089150]>
+48    02:46:50.972553 connect(21<TCP:[12089150]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:50.978415 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>
+19    02:46:50.981741 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:50.986202 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.986673 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, {sa_family=AF_INET, sin_port=htons(44938), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.987055 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.987467 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.988217 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:50.990588 getsockopt(21<TCP:[127.0.0.1:44938->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:50.994002 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>,  <unfinished ...>
+48    02:46:50.994109 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:50.994177 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:50.996645 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44938]>, {sa_family=AF_INET, sin_port=htons(44938), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:51.000651 setsockopt(21<TCP:[127.0.0.1:44938->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+48    02:46:51.003314 sendto(21<TCP:[127.0.0.1:44938->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0) = 314
+48    02:46:51.101965 recvfrom(21<TCP:[127.0.0.1:44938->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:51.113592 recvfrom(21<TCP:[127.0.0.1:44938->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 368
+48    02:46:51.431040 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 18<TCP:[12089151]>
+48    02:46:51.433892 connect(18<TCP:[12089151]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:51.438706 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>
+19    02:46:51.443965 setsockopt(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:51.445977 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:51.446568 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(44940), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:51.447114 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:51.447595 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:51.448834 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:51.450926 getsockopt(18<TCP:[127.0.0.1:44940->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+19    02:46:51.454129 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:51.455102 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:44940]>, {sa_family=AF_INET, sin_port=htons(44940), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:51.455929 setsockopt(18<TCP:[127.0.0.1:44940->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+48    02:46:51.461024 sendto(18<TCP:[127.0.0.1:44940->127.0.0.1:8765]>, ""..., 427, 0, NULL, 0) = 427
+48    02:46:51.463996 sendto(18<TCP:[127.0.0.1:44940->127.0.0.1:8765]>, ""..., 37, 0, NULL, 0) = 37
+48    02:46:51.730388 recvfrom(18<TCP:[127.0.0.1:44940->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:51.736844 recvfrom(18<TCP:[127.0.0.1:44940->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 177
+48    02:46:52.262630 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 21<TCP:[12094834]>
+48    02:46:52.266685 connect(21<TCP:[12094834]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:52.269673 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>
+19    02:46:52.273381 setsockopt(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:52.274516 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:52.274893 getpeername(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, {sa_family=AF_INET, sin_port=htons(44948), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:52.276874 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:52.277698 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:52.280134 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:52.283566 getsockname(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:52.286512 getpeername(25<TCP:[127.0.0.1:8765->127.0.0.1:44948]>,  <unfinished ...>
+48    02:46:52.287400 getsockopt(21<TCP:[127.0.0.1:44948->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:52.290911 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(44948), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:52.291252 <... getsockopt resumed>[0], [4]) = 0
+48    02:46:52.293238 setsockopt(21<TCP:[127.0.0.1:44948->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+48    02:46:52.316849 sendto(21<TCP:[127.0.0.1:44948->127.0.0.1:8765]>, ""..., 483, 0, NULL, 0) = 483
+48    02:46:52.338014 sendto(21<TCP:[127.0.0.1:44948->127.0.0.1:8765]>, ""..., 278, 0, NULL, 0) = 278
+74    02:46:54.224031 +++ exited with 0 +++
+72    02:46:54.298877 +++ exited with 0 +++
+71    02:46:54.299425 +++ exited with 0 +++
+70    02:46:54.300164 +++ exited with 0 +++
+69    02:46:54.300676 +++ exited with 0 +++
+68    02:46:54.301992 +++ exited with 0 +++
+73    02:46:54.317888 +++ exited with 0 +++
+67    02:46:54.317947 +++ exited with 0 +++
+20    02:46:54.318148 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+19    02:46:54.318204 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=67, si_uid=10001, si_status=0, si_utime=59 /* 0.59 s */, si_stime=57 /* 0.57 s */} ---
+20    02:46:54.318610 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+48    02:46:54.622710 recvfrom(21<TCP:[127.0.0.1:44948->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:54.635964 recvfrom(21<TCP:[127.0.0.1:44948->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 399
+46    02:46:54.991129 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12089758]>
+46    02:46:54.994445 connect(16<TCP:[12089758]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:54.998457 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>
+46    02:46:55.001222 getsockopt(16<TCP:[127.0.0.1:44956->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:55.004068 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+46    02:46:55.005467 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:55.005751 <... setsockopt resumed>) = 0
+46    02:46:55.012027 setsockopt(16<TCP:[127.0.0.1:44956->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:55.014780 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.015215 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, {sa_family=AF_INET, sin_port=htons(44956), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.015703 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.016118 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.017199 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:55.017844 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.019166 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44956]>,  <unfinished ...>
+46    02:46:55.019383 sendto(16<TCP:[127.0.0.1:44956->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0 <unfinished ...>
+19    02:46:55.019545 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(44956), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:55.019662 <... sendto resumed>) = 314
+46    02:46:55.090643 recvfrom(16<TCP:[127.0.0.1:44956->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+46    02:46:55.101464 recvfrom(16<TCP:[127.0.0.1:44956->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 1405
+46    02:46:55.286213 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12089759]>
+46    02:46:55.288643 connect(16<TCP:[12089759]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:55.291600 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+46    02:46:55.291977 getsockopt(16<TCP:[127.0.0.1:44970->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:55.293725 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>
+46    02:46:55.296141 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:55.296778 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+46    02:46:55.298415 setsockopt(16<TCP:[127.0.0.1:44970->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:55.300292 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.301020 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, {sa_family=AF_INET, sin_port=htons(44970), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.301616 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.301970 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.304699 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:55.305669 sendto(16<TCP:[127.0.0.1:44970->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0 <unfinished ...>
+19    02:46:55.305816 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>,  <unfinished ...>
+46    02:46:55.306210 <... sendto resumed>) = 314
+19    02:46:55.306303 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.309852 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44970]>, {sa_family=AF_INET, sin_port=htons(44970), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:55.378396 recvfrom(16<TCP:[127.0.0.1:44970->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+46    02:46:55.383702 recvfrom(16<TCP:[127.0.0.1:44970->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 1405
+46    02:46:55.585024 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12090849]>
+46    02:46:55.587455 connect(16<TCP:[12090849]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:55.589525 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+46    02:46:55.589741 getsockopt(16<TCP:[127.0.0.1:44976->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:55.591410 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>
+46    02:46:55.593296 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:55.594807 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:55.595965 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.596454 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(44976), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.596799 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.597187 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.597877 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:55.598299 setsockopt(16<TCP:[127.0.0.1:44976->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:55.600033 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:55.601157 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44976]>, {sa_family=AF_INET, sin_port=htons(44976), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:46:55.601964 sendto(16<TCP:[127.0.0.1:44976->127.0.0.1:8765]>, ""..., 427, 0, NULL, 0) = 427
+46    02:46:55.607856 sendto(16<TCP:[127.0.0.1:44976->127.0.0.1:8765]>, ""..., 38, 0, NULL, 0) = 38
+46    02:46:55.753482 recvfrom(16<TCP:[127.0.0.1:44976->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+46    02:46:55.758960 recvfrom(16<TCP:[127.0.0.1:44976->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 176
+48    02:46:55.995246 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12090850]>
+48    02:46:55.997913 connect(16<TCP:[12090850]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:56.000476 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>
+48    02:46:56.002285 getsockopt(16<TCP:[127.0.0.1:44984->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:56.003837 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+48    02:46:56.004026 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:56.004095 <... setsockopt resumed>) = 0
+19    02:46:56.004328 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:56.004629 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(44984), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:56.004931 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:56.005380 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:56.005993 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:56.006394 setsockopt(16<TCP:[127.0.0.1:44984->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:56.008833 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:56.009154 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44984]>, {sa_family=AF_INET, sin_port=htons(44984), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:56.012293 sendto(16<TCP:[127.0.0.1:44984->127.0.0.1:8765]>, ""..., 483, 0, NULL, 0) = 483
+48    02:46:56.016972 sendto(16<TCP:[127.0.0.1:44984->127.0.0.1:8765]>, ""..., 192, 0, NULL, 0) = 192
+82    02:46:57.744397 +++ exited with 0 +++
+79    02:46:57.842017 +++ exited with 0 +++
+80    02:46:57.842082 +++ exited with 0 +++
+78    02:46:57.842245 +++ exited with 0 +++
+77    02:46:57.842657 +++ exited with 0 +++
+76    02:46:57.846763 +++ exited with 0 +++
+81    02:46:57.859139 +++ exited with 0 +++
+75    02:46:57.864997 +++ exited with 0 +++
+20    02:46:57.865312 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+19    02:46:57.865421 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=75, si_uid=10001, si_status=0, si_utime=48 /* 0.48 s */, si_stime=62 /* 0.62 s */} ---
+20    02:46:57.865515 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+48    02:46:58.082385 recvfrom(16<TCP:[127.0.0.1:44984->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:58.091062 recvfrom(16<TCP:[127.0.0.1:44984->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 399
+45    02:46:58.467186 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12092739]>
+45    02:46:58.472917 connect(16<TCP:[12092739]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:58.479027 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+45    02:46:58.479416 getsockopt(16<TCP:[127.0.0.1:44990->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:58.482745 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>
+45    02:46:58.486247 <... getsockopt resumed>[0], [4]) = 0
+45    02:46:58.488026 setsockopt(16<TCP:[127.0.0.1:44990->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:58.494292 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:58.506017 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:58.506894 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(44990), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:58.507747 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:58.508366 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:58.510310 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:58.510944 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:58.513369 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:44990]>, {sa_family=AF_INET, sin_port=htons(44990), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+45    02:46:58.513842 sendto(16<TCP:[127.0.0.1:44990->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0) = 314
+45    02:46:58.650488 recvfrom(16<TCP:[127.0.0.1:44990->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+45    02:46:58.655290 recvfrom(16<TCP:[127.0.0.1:44990->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 2275
+45    02:46:58.995162 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12090854]>
+45    02:46:59.001705 connect(16<TCP:[12090854]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:59.004901 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+45    02:46:59.005163 getsockopt(16<TCP:[127.0.0.1:45004->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:59.007573 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>
+45    02:46:59.010436 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:59.010909 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+45    02:46:59.013079 setsockopt(16<TCP:[127.0.0.1:45004->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:59.015946 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.016486 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, {sa_family=AF_INET, sin_port=htons(45004), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.017065 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.017513 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.019063 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:59.025423 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.028237 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45004]>,  <unfinished ...>
+45    02:46:59.028996 sendto(16<TCP:[127.0.0.1:45004->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0 <unfinished ...>
+19    02:46:59.029190 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(45004), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+45    02:46:59.029435 <... sendto resumed>) = 314
+45    02:46:59.116210 recvfrom(16<TCP:[127.0.0.1:45004->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+45    02:46:59.123760 recvfrom(16<TCP:[127.0.0.1:45004->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 2275
+48    02:46:59.487104 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12095544]>
+48    02:46:59.489342 connect(16<TCP:[12095544]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:59.491336 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+48    02:46:59.491623 getsockopt(16<TCP:[127.0.0.1:45010->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:59.493223 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>
+48    02:46:59.494859 <... getsockopt resumed>[0], [4]) = 0
+19    02:46:59.495077 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+48    02:46:59.496445 setsockopt(16<TCP:[127.0.0.1:45010->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:59.497767 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.498122 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, {sa_family=AF_INET, sin_port=htons(45010), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.498620 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.498994 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.499718 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:46:59.500130 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.501450 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45010]>,  <unfinished ...>
+48    02:46:59.501582 sendto(16<TCP:[127.0.0.1:45010->127.0.0.1:8765]>, ""..., 427, 0, NULL, 0 <unfinished ...>
+19    02:46:59.501714 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(45010), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:59.501796 <... sendto resumed>) = 427
+48    02:46:59.503576 sendto(16<TCP:[127.0.0.1:45010->127.0.0.1:8765]>, ""..., 37, 0, NULL, 0) = 37
+48    02:46:59.593325 recvfrom(16<TCP:[127.0.0.1:45010->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:59.598640 recvfrom(16<TCP:[127.0.0.1:45010->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 176
+48    02:46:59.755213 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12095545]>
+48    02:46:59.757967 connect(16<TCP:[12095545]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:46:59.761380 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+48    02:46:59.761682 getsockopt(16<TCP:[127.0.0.1:45016->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:46:59.763629 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>
+48    02:46:59.765318 <... getsockopt resumed>[0], [4]) = 0
+48    02:46:59.765587 setsockopt(16<TCP:[127.0.0.1:45016->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:59.767058 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:46:59.769519 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.769877 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, {sa_family=AF_INET, sin_port=htons(45016), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.770437 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.770814 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.771743 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>,  <unfinished ...>
+48    02:46:59.771951 sendto(16<TCP:[127.0.0.1:45016->127.0.0.1:8765]>, ""..., 483, 0, NULL, 0 <unfinished ...>
+19    02:46:59.772026 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:59.772194 <... sendto resumed>) = 483
+19    02:46:59.772348 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:46:59.773627 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45016]>, {sa_family=AF_INET, sin_port=htons(45016), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:46:59.774839 sendto(16<TCP:[127.0.0.1:45016->127.0.0.1:8765]>, ""..., 291, 0, NULL, 0) = 291
+48    02:46:59.881934 recvfrom(16<TCP:[127.0.0.1:45016->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 744
+48    02:46:59.884914 recvfrom(16<TCP:[127.0.0.1:45016->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 447
+48    02:47:00.144164 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12089190]>
+48    02:47:00.147926 connect(16<TCP:[12089190]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:47:00.151524 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+48    02:47:00.151757 getsockopt(16<TCP:[127.0.0.1:45024->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:47:00.155376 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>
+48    02:47:00.158449 <... getsockopt resumed>[0], [4]) = 0
+19    02:47:00.158779 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+48    02:47:00.160545 setsockopt(16<TCP:[127.0.0.1:45024->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:00.163160 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.164257 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(45024), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.166157 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.167492 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.169952 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:47:00.170780 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.173169 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:45024]>, {sa_family=AF_INET, sin_port=htons(45024), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:47:00.176873 sendto(16<TCP:[127.0.0.1:45024->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0) = 314
+48    02:47:00.243782 recvfrom(16<TCP:[127.0.0.1:45024->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+48    02:47:00.248921 recvfrom(16<TCP:[127.0.0.1:45024->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 3522
+48    02:47:00.459787 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 16<TCP:[12089194]>
+48    02:47:00.474688 connect(16<TCP:[12089194]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+48    02:47:00.480258 getsockopt(16<TCP:[127.0.0.1:45032->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR, [0], [4]) = 0
+48    02:47:00.482261 setsockopt(16<TCP:[127.0.0.1:45032->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:00.482590 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>
+48    02:47:00.485248 sendto(16<TCP:[127.0.0.1:45032->127.0.0.1:8765]>, ""..., 427, 0, NULL, 0) = 427
+19    02:47:00.486202 setsockopt(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:00.488049 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.489015 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, {sa_family=AF_INET, sin_port=htons(45032), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.489379 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.489921 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+48    02:47:00.491141 sendto(16<TCP:[127.0.0.1:45032->127.0.0.1:8765]>, ""..., 244, 0, NULL, 0 <unfinished ...>
+19    02:47:00.491256 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>,  <unfinished ...>
+48    02:47:00.491317 <... sendto resumed>) = 244
+19    02:47:00.491658 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:47:00.491819 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.493156 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:45032]>, {sa_family=AF_INET, sin_port=htons(45032), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:47:00.677796 recvfrom(16<TCP:[127.0.0.1:45032->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 751
+48    02:47:00.682625 recvfrom(16<TCP:[127.0.0.1:45032->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 1569
+11    02:47:00.716357 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12095560]>
+11    02:47:00.718885 setsockopt(19<TCP:[12095560]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+11    02:47:00.720804 setsockopt(19<TCP:[12095560]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+11    02:47:00.723066 setsockopt(19<TCP:[12095560]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+11    02:47:00.726628 setsockopt(19<TCP:[12095560]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+11    02:47:00.730884 setsockopt(19<TCP:[12095560]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+11    02:47:00.734269 connect(19<TCP:[12095560]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:47:00.739178 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+11    02:47:00.739887 getsockopt(19<TCP:[127.0.0.1:34180->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:47:00.742519 <... accept4 resumed>) = 16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>
+11    02:47:00.745012 <... getsockopt resumed>[0], [4]) = 0
+19    02:47:00.745329 setsockopt(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+11    02:47:00.745512 setsockopt(19<TCP:[127.0.0.1:34180->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:47:00.745717 <... setsockopt resumed>) = 0
+11    02:47:00.745824 <... setsockopt resumed>) = 0
+11    02:47:00.746284 setsockopt(19<TCP:[127.0.0.1:34180->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4 <unfinished ...>
+19    02:47:00.746464 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+11    02:47:00.746925 <... setsockopt resumed>) = 0
+19    02:47:00.747085 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>, {sa_family=AF_INET, sin_port=htons(34180), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.747262 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>,  <unfinished ...>
+11    02:47:00.747491 setsockopt(19<TCP:[127.0.0.1:34180->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+19    02:47:00.747942 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+11    02:47:00.748044 setsockopt(19<TCP:[127.0.0.1:34180->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+19    02:47:00.748457 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>,  <unfinished ...>
+11    02:47:00.748859 setsockopt(19<TCP:[127.0.0.1:34180->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+19    02:47:00.749381 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.750173 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:47:00.750969 getsockname(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:00.751934 getpeername(16<TCP:[127.0.0.1:8765->127.0.0.1:34180]>, {sa_family=AF_INET, sin_port=htons(34180), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:47:01.745297 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 18<TCP:[12093881]>
+46    02:47:01.747799 connect(18<TCP:[12093881]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:47:01.750584 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+46    02:47:01.750670 getsockopt(18<TCP:[127.0.0.1:34192->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:47:01.752310 <... accept4 resumed>) = 23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>
+46    02:47:01.754684 <... getsockopt resumed>[0], [4]) = 0
+19    02:47:01.754841 setsockopt(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+46    02:47:01.757395 setsockopt(18<TCP:[127.0.0.1:34192->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:01.762878 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:01.763599 getpeername(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(34192), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:01.764063 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:01.764444 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:01.765320 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+46    02:47:01.768120 sendto(18<TCP:[127.0.0.1:34192->127.0.0.1:8765]>, ""..., 517, 0, NULL, 0) = 517
+19    02:47:01.769374 getsockname(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:01.770478 getpeername(23<TCP:[127.0.0.1:8765->127.0.0.1:34192]>, {sa_family=AF_INET, sin_port=htons(34192), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+90    02:47:03.619670 +++ exited with 0 +++
+88    02:47:03.706132 +++ exited with 0 +++
+86    02:47:03.706235 +++ exited with 0 +++
+87    02:47:03.706594 +++ exited with 0 +++
+85    02:47:03.707148 +++ exited with 0 +++
+84    02:47:03.708619 +++ exited with 0 +++
+89    02:47:03.715822 +++ exited with 0 +++
+83    02:47:03.719841 +++ exited with 0 +++
+20    02:47:03.719924 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+45    02:47:03.719994 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=83, si_uid=10001, si_status=0, si_utime=54 /* 0.54 s */, si_stime=73 /* 0.73 s */} ---
+20    02:47:03.720144 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+46    02:47:03.910388 recvfrom(18<TCP:[127.0.0.1:34192->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+46    02:47:03.919007 recvfrom(18<TCP:[127.0.0.1:34192->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 5952
+48    02:47:04.230052 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 15<TCP:[12093908]>
+48    02:47:04.232305 connect(15<TCP:[12093908]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:47:04.234271 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+48    02:47:04.234497 getsockopt(15<TCP:[127.0.0.1:34208->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:47:04.236068 <... accept4 resumed>) = 18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>
+48    02:47:04.237660 <... getsockopt resumed>[0], [4]) = 0
+19    02:47:04.237868 setsockopt(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:04.238530 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.238772 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, {sa_family=AF_INET, sin_port=htons(34208), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.239033 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.239303 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.240212 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>,  <unfinished ...>
+48    02:47:04.240548 setsockopt(15<TCP:[127.0.0.1:34208->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:47:04.240618 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:47:04.240679 <... setsockopt resumed>) = 0
+19    02:47:04.241724 getsockname(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.242925 getpeername(18<TCP:[127.0.0.1:8765->127.0.0.1:34208]>, {sa_family=AF_INET, sin_port=htons(34208), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:47:04.243748 sendto(15<TCP:[127.0.0.1:34208->127.0.0.1:8765]>, ""..., 314, 0, NULL, 0) = 314
+48    02:47:04.322784 recvfrom(15<TCP:[127.0.0.1:34208->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 745
+48    02:47:04.327924 recvfrom(15<TCP:[127.0.0.1:34208->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 7306
+30    02:47:04.362618 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC|SOCK_NONBLOCK, IPPROTO_IP) = 19<TCP:[12091821]>
+30    02:47:04.364732 setsockopt(19<TCP:[12091821]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+30    02:47:04.366789 setsockopt(19<TCP:[12091821]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4) = 0
+30    02:47:04.369914 setsockopt(19<TCP:[12091821]>, SOL_TCP, TCP_KEEPIDLE, [60], 4) = 0
+30    02:47:04.372765 setsockopt(19<TCP:[12091821]>, SOL_TCP, TCP_KEEPINTVL, [1], 4) = 0
+30    02:47:04.375764 setsockopt(19<TCP:[12091821]>, SOL_TCP, TCP_KEEPCNT, [10], 4) = 0
+30    02:47:04.378137 connect(19<TCP:[12091821]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+19    02:47:04.380629 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK) = 15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>
+30    02:47:04.382544 getsockopt(19<TCP:[127.0.0.1:34218->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:47:04.384138 setsockopt(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+30    02:47:04.384226 <... getsockopt resumed>[0], [4]) = 0
+19    02:47:04.384523 <... setsockopt resumed>) = 0
+30    02:47:04.384596 setsockopt(19<TCP:[127.0.0.1:34218->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:04.384834 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>,  <unfinished ...>
+30    02:47:04.384931 setsockopt(19<TCP:[127.0.0.1:34218->127.0.0.1:8765]>, SOL_SOCKET, SO_KEEPALIVE, [1], 4 <unfinished ...>
+19    02:47:04.385012 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:47:04.385090 <... setsockopt resumed>) = 0
+19    02:47:04.385158 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>,  <unfinished ...>
+30    02:47:04.385247 setsockopt(19<TCP:[127.0.0.1:34218->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPIDLE, [60], 4 <unfinished ...>
+19    02:47:04.385465 <... getpeername resumed>{sa_family=AF_INET, sin_port=htons(34218), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:47:04.385515 <... setsockopt resumed>) = 0
+30    02:47:04.385742 setsockopt(19<TCP:[127.0.0.1:34218->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPINTVL, [1], 4 <unfinished ...>
+19    02:47:04.385840 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>,  <unfinished ...>
+30    02:47:04.386032 <... setsockopt resumed>) = 0
+19    02:47:04.386091 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+30    02:47:04.386156 setsockopt(19<TCP:[127.0.0.1:34218->127.0.0.1:8765]>, SOL_TCP, TCP_KEEPCNT, [10], 4 <unfinished ...>
+19    02:47:04.386242 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>,  <unfinished ...>
+30    02:47:04.386440 <... setsockopt resumed>) = 0
+19    02:47:04.386510 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.386778 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+19    02:47:04.387593 getsockname(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.388066 getpeername(15<TCP:[127.0.0.1:8765->127.0.0.1:34218]>, {sa_family=AF_INET, sin_port=htons(34218), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:47:04.516955 socket(AF_INET, SOCK_STREAM|SOCK_CLOEXEC, IPPROTO_TCP) = 18<TCP:[12090877]>
+48    02:47:04.520155 connect(18<TCP:[12090877]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, 16) = -1 EINPROGRESS (Operation now in progress)
+48    02:47:04.522379 getsockopt(18<TCP:[127.0.0.1:34222->127.0.0.1:8765]>, SOL_SOCKET, SO_ERROR,  <unfinished ...>
+19    02:47:04.523950 accept4(4<TCP:[127.0.0.1:8765]>, NULL, NULL, SOCK_CLOEXEC|SOCK_NONBLOCK <unfinished ...>
+48    02:47:04.524025 <... getsockopt resumed>[0], [4]) = 0
+48    02:47:04.524191 setsockopt(18<TCP:[127.0.0.1:34222->127.0.0.1:8765]>, SOL_TCP, TCP_NODELAY, [1], 4 <unfinished ...>
+19    02:47:04.524256 <... accept4 resumed>) = 20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>
+48    02:47:04.525828 <... setsockopt resumed>) = 0
+19    02:47:04.527118 setsockopt(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, SOL_TCP, TCP_NODELAY, [1], 4) = 0
+19    02:47:04.529475 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.529797 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, {sa_family=AF_INET, sin_port=htons(34222), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.530164 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.530501 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.531424 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>,  <unfinished ...>
+48    02:47:04.531668 sendto(18<TCP:[127.0.0.1:34222->127.0.0.1:8765]>, ""..., 328, 0, NULL, 0 <unfinished ...>
+19    02:47:04.531743 <... getsockname resumed>{sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+48    02:47:04.531957 <... sendto resumed>) = 328
+19    02:47:04.532017 getsockname(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, {sa_family=AF_INET, sin_port=htons(8765), sin_addr=inet_addr("127.0.0.1")}, [128 => 16]) = 0
+19    02:47:04.533765 getpeername(20<TCP:[127.0.0.1:8765->127.0.0.1:34222]>, {sa_family=AF_INET, sin_port=htons(34222), sin_addr=inet_addr("127.0.0.1")}, [16]) = 0
+98    02:47:05.679467 +++ exited with 0 +++
+96    02:47:05.728157 +++ exited with 0 +++
+95    02:47:05.728245 +++ exited with 0 +++
+94    02:47:05.728546 +++ exited with 0 +++
+93    02:47:05.728904 +++ exited with 0 +++
+92    02:47:05.730260 +++ exited with 0 +++
+97    02:47:05.735716 +++ exited with 0 +++
+91    02:47:05.739552 +++ exited with 0 +++
+20    02:47:05.739682 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+46    02:47:05.739763 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=91, si_uid=10001, si_status=0, si_utime=48 /* 0.48 s */, si_stime=40 /* 0.40 s */} ---
+20    02:47:05.739873 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+48    02:47:05.758459 recvfrom(18<TCP:[127.0.0.1:34222->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 939
+48    02:47:05.762997 recvfrom(18<TCP:[127.0.0.1:34222->127.0.0.1:8765]>, ""..., 65536, 0, NULL, NULL) = 3829
+106   02:47:07.023419 +++ exited with 0 +++
+104   02:47:07.101090 +++ exited with 0 +++
+103   02:47:07.102379 +++ exited with 0 +++
+102   02:47:07.102420 +++ exited with 0 +++
+101   02:47:07.102690 +++ exited with 0 +++
+100   02:47:07.104848 +++ exited with 0 +++
+105   02:47:07.118528 +++ exited with 0 +++
+99    02:47:07.125893 +++ exited with 0 +++
+20    02:47:07.125976 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+48    02:47:07.126045 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=99, si_uid=10001, si_status=0, si_utime=51 /* 0.51 s */, si_stime=36 /* 0.36 s */} ---
+20    02:47:07.126346 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+11    02:47:07.222743 shutdown(18<UNIX-STREAM:[12081043->12081044]>, SHUT_WR) = 0
+34    02:47:07.354974 +++ exited with 0 +++
+35    02:47:07.356020 +++ exited with 0 +++
+33    02:47:07.356404 +++ exited with 0 +++
+32    02:47:07.356436 +++ exited with 0 +++
+31    02:47:07.358299 +++ exited with 0 +++
+38    02:47:07.378604 +++ exited with 0 +++
+39    02:47:07.381588 +++ exited with 0 +++
+41    02:47:07.383397 +++ exited with 0 +++
+40    02:47:07.383430 +++ exited with 0 +++
+36    02:47:07.390280 +++ exited with 0 +++
+30    02:47:07.390329 +++ exited with 0 +++
+18    02:47:07.390507 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=30, si_uid=10001, si_status=0, si_utime=177 /* 1.77 s */, si_stime=124 /* 1.24 s */} ---
+20    02:47:07.437997 <... recvfrom resumed>0x7f07a81670d0, 16, 0, NULL, NULL) = ? ERESTARTSYS (To be restarted if SA_RESTART is set)
+20    02:47:07.438231 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+19    02:47:07.438332 --- SIGTERM {si_signo=SIGTERM, si_code=SI_USER, si_pid=18, si_uid=10001} ---
+20    02:47:07.438947 <... recvfrom resumed>""..., 16, 0, NULL, NULL) = 1
+20    02:47:07.454937 recvfrom(13<UNIX-STREAM:[12083762->12083763]>,  <unfinished ...>
+19    02:47:07.455449 recvfrom(11<UNIX-STREAM:[12087425->12087426]>, ""..., 65536, 0, NULL, NULL) = 1
+19    02:47:07.456175 recvfrom(11<UNIX-STREAM:[12087425->12087426]>, 0x5576435122a0, 65536, 0, NULL, NULL) = -1 EAGAIN (Resource temporarily unavailable)
+19    02:47:07.608847 --- SIGTERM {si_signo=SIGTERM, si_code=SI_TKILL, si_pid=19, si_uid=10001} ---
+20    02:47:07.609273 <... recvfrom resumed>""..., 16, 0, NULL, NULL) = 1
+107   02:47:07.645622 +++ exited with 143 +++
+52    02:47:07.646042 +++ exited with 143 +++
+48    02:47:07.646067 +++ exited with 143 +++
+46    02:47:07.646074 +++ exited with 143 +++
+45    02:47:07.646079 +++ exited with 143 +++
+42    02:47:07.646084 +++ exited with 143 +++
+29    02:47:07.646089 +++ exited with 143 +++
+20    02:47:07.646094 +++ exited with 143 +++
+25    02:47:07.647930 +++ exited with 143 +++
+27    02:47:07.702048 +++ exited with 143 +++
+19    02:47:07.702358 +++ exited with 143 +++
+18    02:47:07.702561 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=19, si_uid=10001, si_status=143, si_utime=2269 /* 22.69 s */, si_stime=2291 /* 22.91 s */} ---
+18    02:47:07.940441 +++ exited with 0 +++
+12    02:47:07.941174 --- SIGCHLD {si_signo=SIGCHLD, si_code=CLD_EXITED, si_pid=18, si_uid=10001, si_status=0, si_utime=89 /* 0.89 s */, si_stime=92 /* 0.92 s */} ---
+11    02:47:07.942283 shutdown(20<UNIX-STREAM:[12081045->12081046]>, SHUT_WR) = 0
+13    02:47:08.073530 +++ exited with 0 +++
+15    02:47:08.074071 +++ exited with 0 +++
+14    02:47:08.074152 +++ exited with 0 +++
+16    02:47:08.074347 +++ exited with 0 +++
+12    02:47:08.075711 +++ exited with 0 +++
+17    02:47:08.090350 +++ exited with 0 +++
+11    02:47:08.090389 +++ exited with 0 +++

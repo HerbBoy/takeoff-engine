@@ -1,0 +1,29 @@
++zsh:3> proof_container=takeoff-http-proof-49619
++zsh:4> trap 'docker rm -f "$proof_container" >/dev/null 2>&1 || true' EXIT
++zsh:5> docker image inspect -f '{{.Id}} {{.Size}}' takeoff-fork-wip:runtime
+sha256:4d922a123341cb3d3992e21486bf481afdefd86bea13415b753c9e77cc4021d2 2471564323
++zsh:6> docker run -d --name takeoff-http-proof-49619 --network none --memory 1536m --cpus 2 --cap-drop ALL --security-opt no-new-privileges -e 'OTP_LOCAL_TOKEN=http-proof-fixture' takeoff-fork-wip:runtime http
+0c2859c1c817a2b227508117da58d6e24cf71181ec17db4741c79b4f8e7d3262
++zsh:7> docker exec takeoff-http-proof-49619 timeout 110 python -c $'\nfrom http.client import HTTPConnection\nimport json, time\nfor _ in range(100):\n    try:\n        conn = HTTPConnection("127.0.0.1", 8765, timeout=1)\n        conn.request("GET", "/api/projects", headers={"X-OTP-Local-Token": "http-proof-fixture"})\n        response = conn.getresponse()\n        assert response.status == 200, response.status\n        assert json.load(response) == []\n        print("PASS authenticated standalone HTTP service on an empty workspace")\n        break\n    except OSError:\n        time.sleep(1)\n    finally:\n        conn.close()\nelse:\n    raise SystemExit("HTTP service did not become ready")\n'
+PASS authenticated standalone HTTP service on an empty workspace
++zsh:26> docker stop -t 8 takeoff-http-proof-49619
+takeoff-http-proof-49619
++zsh:27> docker logs takeoff-http-proof-49619
+OTP_LOCAL_PORT=8765
+plan index: 1 page reader(s) at once (detected 2.0 vCPU, 1.5 GB)
+INFO:     Started server process [24]
+INFO:     Waiting for application startup.
+INFO:     Application startup complete.
+INFO:     127.0.0.1:54306 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54314 - "GET /api/mcp/hello HTTP/1.1" 200 OK
+INFO:     127.0.0.1:54322 - "GET /api/projects HTTP/1.1" 200 OK
+INFO:     Shutting down
+INFO:     Waiting for application shutdown.
+INFO:     Application shutdown complete.
+INFO:     Finished server process [24]
++zsh:28> docker run --rm --network bridge --cap-drop ALL --security-opt no-new-privileges takeoff-fork-wip:runtime http
+OpenTakeoff needs an isolated network namespace. Use docker run --network none.
++zsh:32> test 1 -eq 1
++zsh:33> echo 'PASS release entrypoint refuses a normal bridge'
+PASS release entrypoint refuses a normal bridge
++zsh:28> docker rm -f takeoff-http-proof-49619
