@@ -11,7 +11,7 @@ jsonschema>=4.26.0,<5  # validate complete agent tool contracts before dispatch
 rank-bm25==0.2.2  # Apache-2.0; local authorized-tool retrieval, existing NumPy dependency
 python-multipart==0.0.32
 pyyaml==6.0.3
-pypdf>=6.21.0,<8  # (pdfdoc._read_inline_image covers pypdf 6 and 7's inline-image reader) apply_configuration(stream_parsing_work_maximum_count=…) used by the dense-sheet export test
+pypdf>=6.21.4,<8  # (pdfdoc._read_inline_image covers pypdf 6 and 7's inline-image reader) apply_configuration(stream_parsing_work_maximum_count=…) used by the dense-sheet export test
 pypdfium2>=5.9.0  # PDF-2 reader; PDFium BSD-3, wrapper Apache-2.0/BSD-3
 reportlab==5.1.0  # BSD-3 (the version the desktop lock ships; the licence check reviews exact versions); base-14 AFM metrics and PDF-4 overlays
 pymupdf>=1.28.2,<2   # rollback engine only (OTP_PDF_ENGINE=pymupdf/shadow, confined to pdfdoc.py) until PDF-6; 2.0 rewrote find_tables and pulls in an ONNX layout stack
