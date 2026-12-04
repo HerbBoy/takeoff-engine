@@ -9,3 +9,5 @@ proof/*.log
 backend/.env
 .deps-build.log
 proof/*.strace
+backend/tests
+mcp/test

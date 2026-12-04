@@ -7,6 +7,14 @@ COPY mcp/package*.json mcp/
 RUN npm ci --prefix frontend --omit=dev --ignore-scripts --no-audit --no-fund && \
     npm ci --prefix mcp --omit=dev --ignore-scripts --no-audit --no-fund && npm cache clean --force
 
+# The npm tarball includes other OS/architecture binaries. Keep the Linux CPU build for this image.
+RUN target_arch="$(node -p process.arch)" && \
+    find frontend/node_modules/onnxruntime-node/bin/napi-v6/linux -mindepth 1 -maxdepth 1 \
+        -type d ! -name "$target_arch" -exec rm -rf {} + && \
+    rm -rf frontend/node_modules/onnxruntime-node/bin/napi-v6/darwin \
+           frontend/node_modules/onnxruntime-node/bin/napi-v6/win32 \
+           frontend/node_modules/@napi-rs/canvas-linux-*-musl
+
 FROM python:3.12-slim-bookworm AS runtime
 ENV PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1 OTP_HEADLESS=1 \
     OPENTAKEOFF_NO_BROWSER=1 OPENBLAS_NUM_THREADS=1 OMP_NUM_THREADS=1
