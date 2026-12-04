@@ -629,10 +629,17 @@ def _ka_error(e) -> HTTPException:
     return HTTPException(e.status if 400 <= e.status < 600 else 502, {"code": e.code, "message": str(e)})
 
 
+def _hosted_agent(request: Request) -> None:
+    _agent(request)
+    if os.getenv("OTP_HEADLESS") == "1":
+        import kentucky_ai
+        kentucky_ai.require("hosted_models")
+
+
 @router.get("/api/mcp/ka/status")
 def ka_status(request: Request) -> dict:
     import kentucky_link
-    _agent(request)
+    _hosted_agent(request)
     key, source = kentucky_link.credential()
     return {"connected": bool(key), "source": source or None}
 
@@ -643,7 +650,7 @@ def ka_tools_list(request: Request):
     from fastapi.responses import JSONResponse, Response
 
     from agent_core import catalogue
-    _agent(request)
+    _hosted_agent(request)
     try:
         # re-validated with the platform on every poll (a 304 there costs nothing): the MCP server's own poll interval
         # (OPENTAKEOFF_KA_POLL_S) is the cadence, not the in-app agent's cache window
@@ -665,7 +672,7 @@ def ka_call(body: KaCall, request: Request) -> dict:
     runs only when called again with ``confirmed: true`` — after the agent asked the person, exactly as the in-app agent
     does. A call at or below the setting runs straight away."""
     from agent_core import catalogue
-    _agent(request)
+    _hosted_agent(request)
     args = dict(body.arguments or {})
     confirmed = args.pop("confirmed", False) is True
     try:
