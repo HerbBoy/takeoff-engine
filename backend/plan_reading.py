@@ -60,7 +60,11 @@ def manual_tool(name: str):
 
 
 def allowed() -> bool:
-    if os.environ.get(GRANT_ENV) == "1" or _MANUAL.get():
+    if _MANUAL.get():
+        return True
+    if os.getenv("OTP_HEADLESS") == "1":
+        return False
+    if os.environ.get(GRANT_ENV) == "1":
         return True
     now = time.monotonic()
     with _LOCK:

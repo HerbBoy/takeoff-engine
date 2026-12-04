@@ -69,6 +69,8 @@ def _have(name: str) -> Path | None:
 
 
 def _fetch(name: str) -> Path:
+    if os.getenv("OTP_HEADLESS") == "1":
+        raise Unavailable(f"OCR model {name} is missing. Stage the pinned weights locally for offline OCR.")
     m = MODELS[name]
     dest = _candidates(name)[-1]
     dest.parent.mkdir(parents=True, exist_ok=True)

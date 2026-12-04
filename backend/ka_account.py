@@ -53,6 +53,8 @@ def available() -> bool:
     """Sign-in belongs to the local app (OTP_LOCAL=1); a hosted tenant signs in with its own service and keeps its key.
     ``OTP_KA_ACCOUNT=1`` turns it on elsewhere (a self-hosted single-company server)."""
     import local_mode
+    if os.getenv("OTP_HEADLESS") == "1":
+        return False
     return local_mode.enabled() or os.getenv("OTP_KA_ACCOUNT", "") == "1"
 
 
@@ -250,6 +252,8 @@ def set_prefs(**changes) -> dict:
 
 def _http(method: str, url: str, *, form: dict | None = None, body: dict | None = None, token: str = "") -> tuple[int, dict]:
     """(status, json body). Network failures raise AccountError("offline"). Never logs tokens."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        raise AccountError("disabled", "Kentucky AI sign-in is disabled in the offline headless fork.")
     headers = {"Accept": "application/json", "User-Agent": "opentakeoff-app"}
     data = None
     if form is not None:

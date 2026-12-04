@@ -101,13 +101,16 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
   kaPollS = Number(env.OPENTAKEOFF_KA_POLL_S || KA_POLL_S) } = {}) {
   client ??= new AppClient({ env, fetchImpl });
   kentucky ??= new Kentucky({ env, fetchImpl, app: client, openUrl });
+  const headless = env.OTP_HEADLESS === "1";
+  const disabled = "Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork.";
+  const staticTools = headless ? STATIC_TOOLS.filter((t) => !t.name.includes("kentucky")) : STATIC_TOOLS;
   const stages = new StageState(staged);
   // the open-source OpenTakeoff server's tools, with its arguments (oscompat.js): on unless OPENTAKEOFF_LEGACY_TOOLS=0
   const legacyOn = env.OPENTAKEOFF_LEGACY_TOOLS !== "0";
   const osState = new OsState(env);
   const server = new Server({ name: "opentakeoff", version: VERSION }, {
     capabilities: { tools: { listChanged: true }, resources: {} },
-    instructions: INSTRUCTIONS + (staged ? `\n${STAGED_INSTRUCTIONS}` : ""),
+    instructions: (headless ? INSTRUCTIONS.replace(/^Your own model.*$/m, disabled) : INSTRUCTIONS) + (staged ? `\n${STAGED_INSTRUCTIONS}` : ""),
   });
   let catalog = null;          // { tools, source, error? }
   let catalogLoading = null;
@@ -129,6 +132,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
 
   // ── Kentucky AI catalogue ──────────────────────────────────────────────────
   const refreshKa = async ({ notify = true } = {}) => {
+    if (headless) return ka;
     kaLoading ??= (async () => {
       const before = ka.version;
       try {
@@ -146,7 +150,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
   };
   const kaTools = async () => (ka.loaded ? ka : refreshKa({ notify: false }));
   let kaTimer = null;
-  if (kaPollS > 0) {
+  if (!headless && kaPollS > 0) {
     kaTimer = setInterval(() => { refreshKa().catch(() => {}); }, kaPollS * 1000);
     kaTimer.unref?.();
   }
@@ -156,7 +160,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
   const kaMcpName = (name, taken) => (taken.has(name) ? `ka_${name}` : name);
 
   const localDefs = () => [
-    ...STATIC_TOOLS.map((t) => ({ name: t.name, description: t.description, inputSchema: t.inputSchema,
+    ...staticTools.map((t) => ({ name: t.name, description: t.description, inputSchema: t.inputSchema,
       annotations: { readOnlyHint: !!t.readOnly, openWorldHint: t.name.includes("kentucky") || t.name.includes("vision") || t.name.includes("indexer") },
       _meta: { "opentakeoff/stage": t.stage } })),
     ...(staged ? [{
@@ -236,9 +240,9 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
   };
 
   const handlers = {
-    connection_status: async () => (await getCatalog(true), ok({ app: await client.status(), kentucky_ai: await kentucky.status(),
+    connection_status: async () => (await getCatalog(true), ok({ app: await client.status(), kentucky_ai: headless ? { connected: false, message: disabled } : await kentucky.status(),
       // the free account is offered, never required (owner 2026-11-21): one sign-in for the app, this server and the marketplace
-      ...((await kentucky.status()).connected ? {} : { sign_in_offer: "Sign in to Kentucky AI (free) for mailbox, backup, sharing " +
+      ...(headless || (await kentucky.status()).connected ? {} : { sign_in_offer: "Sign in to Kentucky AI (free) for mailbox, backup, sharing " +
         "and marketplace tools: call kentucky_sign_in, or sign in under Settings → Account & AI in the app. Everything else " +
         "works without an account." }),
       tools: (() => {
@@ -249,7 +253,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
           note: listed < catalog.tools.length ? `${listed} of ${catalog.tools.length} are listed now; the rest open by stage: open_tool_stage("measure" | "revise" | "handoff"), or discover_tools with a query.` : "" };
       })() })),
     open_tool_stage: async ({ stage }) => {
-      const res = stages.openStage(stage, [...(await getCatalog()).tools, ...STATIC_TOOLS]);
+      const res = stages.openStage(stage, [...(await getCatalog()).tools, ...staticTools]);
       if (res.enabled.length) server.sendToolListChanged().catch(() => {});
       return ok(res);
     },
@@ -313,7 +317,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
     clientInfo: () => server.getClientVersion() || { name: "unknown", version: "0" },
     passthrough: (name, a) => runApp(name, a),
     openStage: async (stage) => {
-      const res = stages.openStage(stage, [...(await getCatalog()).tools, ...STATIC_TOOLS]);
+      const res = stages.openStage(stage, [...(await getCatalog()).tools, ...staticTools]);
       if (res.enabled.length) server.sendToolListChanged().catch(() => {});
       return ok(res);
     },
@@ -323,6 +327,9 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
     const name = req.params.name;
     const args = req.params.arguments || {};
     try {
+      if (headless && (name.startsWith("ka_") || STATIC_TOOLS.some((t) => t.name === name && !staticTools.includes(t)))) {
+        return fail(disabled);
+      }
       if (isGated(name, env)) return fail(GATE_MESSAGE);
       if (name === "open_tool_stage" && !staged) return ok({ enabled: [], note: "Every tool is listed already on this server (no stages)." });
       if (legacyOn && OS_NAMES.includes(name)) {
@@ -348,6 +355,7 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
           if (!stages.isOpen(stage)) return fail(closedToolMessage(name, stage));
           return await runKaTool(client, kentucky, kt, args);
         }
+        if (headless) return fail(`Unknown tool ${name}. ${disabled}`);
         return fail(`Unknown tool ${name}. tools/list names every tool; takeoff://wiki/tool-index lists them by stage. ` +
           "A Kentucky AI tool that was just removed from the company's models is gone too (list_kentucky_tools).");
       }

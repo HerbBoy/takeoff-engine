@@ -125,10 +125,16 @@ def can_add_paid() -> bool:
     return bool(_profile().get("can_add_paid"))
 
 
+HEADLESS_MESSAGE = "Kentucky AI hosted services and Plan Indexer are disabled in the offline headless fork."
+
+
 class PaidFeatureLocked(Exception):
     """A paid feature is not available: signed out, or the company does not have it."""
 
     def __init__(self, feature: str, message: str = "", *, signed_in: bool | None = None, code: str = ""):
+        if os.getenv("OTP_HEADLESS") == "1":
+            message = message or HEADLESS_MESSAGE
+            signed_in = False
         meta = FEATURES.get(feature, {"title": "Add this Kentucky AI feature", "message": ""})
         self.feature = feature
         self.code = code     # the platform's own error code when it refused (spend_limit, payment_required, ...)
@@ -138,6 +144,9 @@ class PaidFeatureLocked(Exception):
         super().__init__(self.message)
 
     def detail(self, return_to: str = "") -> dict:
+        if os.getenv("OTP_HEADLESS") == "1":
+            return {"code": "paid_feature_locked", "feature": self.feature, "title": "Disabled in offline mode",
+                    "message": self.message, "signed_in": False, "can_add_paid": False}
         sign_in = SIGN_IN_URL + (f"?{urlencode({'return_to': return_to})}" if return_to else "")
         return {"code": "paid_feature_locked", "feature": self.feature, "title": self.title, "message": self.message,
                 "signed_in": self.signed_in, "add_url": add_url(self.feature), "sign_in_url": sign_in,
@@ -236,17 +245,20 @@ FREE_SERVICES = {"price_list_reader"}
 def marketplace_open() -> bool:
     """The Marketplace is closed until it opens (Dec 1; owner 2026-11-21): no paid feature, free or paid, until then.
     OTP_MARKETPLACE_OPEN=1 opens it."""
-    import os
-    return os.getenv("OTP_MARKETPLACE_OPEN", "").strip().lower() in ("1", "true", "yes", "on")
+    return os.getenv("OTP_HEADLESS") != "1" and os.getenv("OTP_MARKETPLACE_OPEN", "").strip().lower() in ("1", "true", "yes", "on")
 
 
 def _off(feature: str) -> bool:
+    if os.getenv("OTP_HEADLESS") == "1":
+        return True
     if feature in FREE_SERVICES:
         return feature in NOT_ON_PLATFORM
     return feature in NOT_ON_PLATFORM or not marketplace_open()
 
 
 def _off_message(feature: str) -> str:
+    if os.getenv("OTP_HEADLESS") == "1":
+        return HEADLESS_MESSAGE
     if not marketplace_open():
         return "This isn't available yet: it opens with the Kentucky AI Marketplace. Taking off and estimating by hand keep working."
     return "This runs on Kentucky AI once the platform offers it; it is not available yet."

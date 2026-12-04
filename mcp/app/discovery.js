@@ -33,9 +33,9 @@ export async function readDiscovery(env = process.env) {
 }
 
 /** GET /api/mcp/hello → the hello body when an OpenTakeoff app answers at `url`, else null. */
-export async function probe(url, fetchImpl = fetch, timeoutMs = PROBE_TIMEOUT_MS) {
+export async function probe(url, fetchImpl = fetch, timeoutMs = PROBE_TIMEOUT_MS, fetchOptions) {
   try {
-    const r = await fetchImpl(`${url.replace(/\/+$/, "")}/api/mcp/hello`, { signal: AbortSignal.timeout(timeoutMs) });
+    const r = await fetchImpl(`${url.replace(/\/+$/, "")}/api/mcp/hello`, { signal: AbortSignal.timeout(timeoutMs), ...(fetchOptions || {}) });
     if (!r.ok) return null;
     const body = await r.json();
     return body?.app === "opentakeoff" && Number(body.mcp_api) >= 1 ? body : null;
@@ -66,8 +66,11 @@ export async function discover({ env = process.env, fetchImpl = fetch } = {}) {
   const envToken = (env.OPENTAKEOFF_AGENT_TOKEN || env.SPLINE_AGENT_TOKEN || "").trim();
   const token = (url) => envToken || tokenFor(file, url);
   const explicit = (env.OPENTAKEOFF_URL || env.SPLINE_URL || "").trim().replace(/\/+$/, "");
+  if (env.OTP_HEADLESS === "1" && !/^http:\/\/127\.0\.0\.1:[1-9][0-9]{0,4}$/.test(explicit)) {
+    throw new Error("Offline MCP requires OPENTAKEOFF_URL set to the local 127.0.0.1 HTTP service.");
+  }
   if (explicit) {
-    const hello = await probe(explicit, fetchImpl);
+    const hello = await probe(explicit, fetchImpl, PROBE_TIMEOUT_MS, env.OTP_HEADLESS === "1" ? { redirect: "error" } : undefined);
     return { url: explicit, token: token(explicit), source: "env", hello };
   }
   const tried = [];

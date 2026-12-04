@@ -939,7 +939,12 @@ app.include_router(_floor_model_router)
 from agent_runtime.provider_api import router as _assistant_provider_router  # noqa: E402  (the Kentucky AI model choice)
 app.include_router(_assistant_provider_router)
 from ka_account_api import router as _ka_account_router  # noqa: E402  (Kentucky AI sign-in, Marketplace)
-app.include_router(_ka_account_router)
+def _require_online_account_routes() -> None:
+    if os.getenv("OTP_HEADLESS") == "1":
+        raise HTTPException(status_code=403, detail=kentucky_ai.HEADLESS_MESSAGE)
+
+
+app.include_router(_ka_account_router, dependencies=[Depends(_require_online_account_routes)])
 from desktop_usage_api import router as _desktop_usage_router  # noqa: E402  ("Help improve OpenTakeoff": the shell's install-ID choice)
 app.include_router(_desktop_usage_router)
 import suites  # noqa: E402  (route gate: Depends(suites.require_suite("flooring")))
@@ -5982,6 +5987,8 @@ async def post_plan_model_run(project_id: str, kind: str,
                               _: None = Depends(require_auth)) -> dict:
     """Run the window or wall model on one sheet (POST /api/ka/v1/models/<slug>/predict through the sign-in token; the
     platform meters it per sheet). The read is kept, so the panel reads it again for free. Writes no takeoff."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        kentucky_ai.require("hosted_models")
     import plan_models
     _plan_model_project(project_id, kind)
     try:
@@ -6318,6 +6325,8 @@ def reading_compare_takeoffs(project_id: str, before: str, after: str, include_p
 def rebuild_plan_index(project_id: str, _: None = Depends(require_auth)) -> dict:
     """Read the set again (an index is a pure function of the plans, so this
     only re-reads what changed — or everything, after a reader upgrade)."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        kentucky_ai.require("plan_indexer")
     if not store.is_safe_id(project_id) or store.get_project(project_id) is None:
         raise HTTPException(status_code=404, detail="project not found")
     import plan_indexer_client
@@ -6335,9 +6344,10 @@ def stop_plan_index(project_id: str, _: None = Depends(require_auth)) -> dict:
     stopped). The set shows "Indexing stopped — not charged" with Index again (POST .../plan-index/rebuild) and is never
     sent again on its own. 409 from the platform (not_cancellable: the job already finished) answers the summary, whose
     pass then fetches the result; 403 cancel_not_allowed answers 403 with who can stop it."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        kentucky_ai.require("plan_indexer")
     if not store.is_safe_id(project_id) or store.get_project(project_id) is None:
         raise HTTPException(status_code=404, detail="project not found")
-    import kentucky_ai
     import plan_indexer_client
     project_dir = store.PROJECTS_DIR / project_id
     record = store.get_project(project_id) or {}
@@ -6365,6 +6375,8 @@ def reread_plan_index(project_id: str, body: PlanRereadBody | None = None, _: No
     """Read the named plan files again from their original PDFs — the recovery for pages that could not be read
     (Docs tab and the plan-set index, "Re-read these pages"). Unlike /rebuild, which keeps every page already read,
     this drops those files' stored pages and failure first."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        kentucky_ai.require("plan_indexer")
     if not store.is_safe_id(project_id) or store.get_project(project_id) is None:
         raise HTTPException(status_code=404, detail="project not found")
     if not plan_index.available():
@@ -6546,6 +6558,8 @@ async def post_more_doors(project_id: str, sheet: str = Query(..., min_length=1,
     billed per sheet, owner 2026-12-01) reads the sheet and answers the doors the door read does not have: the Plan
     Indexer's when the sheet has one, else the open-source door reader's drawn doors. Writes nothing: each find is a
     suggestion the person checks on the plan. The agent's find_doors (POST canvas/find-doors) places them as pencil counts."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        kentucky_ai.require("hosted_models")
     import door_detect
     if not store.is_safe_id(project_id) or store.get_project(project_id) is None:
         raise HTTPException(status_code=404, detail="project not found")
@@ -14194,6 +14208,8 @@ async def agent_find_doors(project_id: str, body: FindDoorsBody, request: Reques
     needed). Every door it finds lands as a pencil
     count suggestion under DR-CHECK labelled "check" for the person to accept; a door already on the canvas from an
     earlier run is not placed twice. Needs the sheet's scale (it reads doors at a known size)."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        kentucky_ai.require("hosted_models")
     from agent_runtime import receipts
     u = _require_agent(request)
     if not store.is_safe_id(project_id) or store.get_project(project_id) is None:

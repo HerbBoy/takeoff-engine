@@ -57,6 +57,8 @@ def _account():
 def credential() -> tuple[str, str]:
     """(token, source) with source "account" | "" ("account_offline" when signed in but the token could not be
     refreshed: the caller serves the account's remembered answer). The sign-in token is the only credential."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        return "", ""
     acct = _account()
     if acct is not None and acct.signed_in():
         try:

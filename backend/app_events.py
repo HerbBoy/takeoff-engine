@@ -40,6 +40,8 @@ _timer: threading.Timer | None = None
 
 
 def _settings_path() -> Path | None:
+    if os.getenv("OTP_HEADLESS") == "1":
+        return None
     value = os.getenv("OTP_DESKTOP_SETTINGS", "").strip()
     return Path(value) if value else None
 

@@ -123,6 +123,8 @@ def model_file(name: str) -> Path:
     with _LOCK:
         if dest.is_file() and dest.stat().st_size == spec["bytes"]:
             return dest
+        if os.getenv("OTP_HEADLESS") == "1":
+            raise NotAvailable(f"OCR model {name} is missing. Stage the pinned weights locally for offline OCR.")
         dest.parent.mkdir(parents=True, exist_ok=True)
         tmp = dest.with_suffix(".part")
         import httpx

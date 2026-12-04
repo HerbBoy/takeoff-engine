@@ -182,6 +182,8 @@ def install_info(url: str, *, local: bool) -> dict:
     carries all three formats on the bundled Node + index.js, and the page shows the npm ones only as a secondary,
     open-source option. Claude Code commands add `--scope user` so the server is there in every folder, not only the
     one `claude mcp add` ran in."""
+    if os.getenv("OTP_HEADLESS") == "1":
+        return {"note": "Use the offline sidecar's stdio entrypoint and its per-job agent token."}
     env = {} if local else {"OPENTAKEOFF_URL": url, "OPENTAKEOFF_AGENT_TOKEN": "<the token shown once>"}
     npm = _formats("npx", ["-y", PACKAGE], env)
     bundled = bundle_entry()

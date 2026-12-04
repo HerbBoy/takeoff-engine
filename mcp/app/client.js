@@ -72,7 +72,8 @@ export class AppClient {
     let res;
     try {
       res = await this.fetchImpl(f.url + path, {
-        method, headers, body: form ?? (body === undefined ? undefined : JSON.stringify(body)), signal: AbortSignal.timeout(timeoutMs),
+        method, headers, ...(this.env.OTP_HEADLESS === "1" ? { redirect: "error" } : {}),
+        body: form ?? (body === undefined ? undefined : JSON.stringify(body)), signal: AbortSignal.timeout(timeoutMs),
       });
     } catch (e) {
       if (timedOut(e)) {
