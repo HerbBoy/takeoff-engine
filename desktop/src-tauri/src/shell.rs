@@ -34,12 +34,6 @@ const MENU_MOVE_WORKSPACE: &str = "move-workspace";
 const MENU_SHOW_LOGS: &str = "show-logs";
 const MENU_SHOW_DOWNLOADS: &str = "show-downloads";
 const MENU_QUIT: &str = "quit";
-#[cfg(feature = "updater")]
-const MENU_CHECK_UPDATES: &str = "check-updates";
-#[cfg(feature = "updater")]
-const MENU_APPLY_UPDATE: &str = "apply-update";
-#[cfg(feature = "updater")]
-const MENU_BETA_UPDATES: &str = "beta-updates";
 
 #[derive(Default)]
 struct Inner {
@@ -64,8 +58,6 @@ struct Desktop {
     views: Mutex<std::collections::HashMap<String, PathBuf>>,
     /// The Kentucky AI portal pane (a child webview over the page's content area).
     portal: Mutex<PortalPane>,
-    #[cfg(feature = "updater")]
-    updates: updater::State,
 }
 
 /// What the portal pane is showing now.
@@ -188,19 +180,7 @@ fn prepare(app: &AppHandle) -> Result<LaunchSpec, (String, Option<PathBuf>, Stri
     if inner.lock.is_none() {
         inner.lock = Some(WorkspaceLock::acquire(&paths.workspace).map_err(|e| (e.to_string(), None, String::new()))?);
     }
-    #[cfg_attr(not(feature = "updater"), allow(unused_mut))]
-    let mut spec = LaunchSpec::new(inner.runtime.clone().unwrap(), &paths, inner.secrets.clone().unwrap());
-    // Builds that check for updates keep an anonymous install ID (made on the first launch, deleted when the person
-    // turns "Help improve OpenTakeoff" off) in the settings file; the page's Settings reaches it through the server.
-    #[cfg(feature = "updater")]
-    {
-        let mut settings = Settings::load(&paths.settings_file);
-        if settings.sync_install_id() {
-            let _ = settings.save(&paths.settings_file);
-        }
-        spec.extra_env.push(("OTP_DESKTOP_SETTINGS".into(), paths.settings_file.display().to_string()));
-    }
-    Ok(spec)
+    Ok(LaunchSpec::new(inner.runtime.clone().unwrap(), &paths, inner.secrets.clone().unwrap()))
 }
 
 /// What to do when the page asks for a new window (`target="_blank"`, `window.open`).
@@ -398,11 +378,6 @@ macro_rules! wire {
     let dl_app = app.clone();
     builder
         .on_navigation(move |url| {
-            #[cfg(feature = "updater")]
-            if url.path() == crate::updates::APPLY_PATH && is_app_url(url, nav_port.load(Ordering::SeqCst)) {
-                updater::apply_in_background(nav_app.clone());
-                return false;
-            }
             if url.path() == portal::COMMAND_PATH && is_app_url(url, nav_port.load(Ordering::SeqCst)) {
                 if let Some(command) = portal::parse_command(url, &portal_platform()) {
                     let app = nav_app.clone();
@@ -420,13 +395,6 @@ macro_rules! wire {
         })
         .on_new_window(move |url, features| new_window_response(&popup_app, popup_port.load(Ordering::SeqCst), url, features))
         .on_download(move |webview, event| on_download(&dl_app, &webview, event))
-        .on_page_load(|window, payload| {
-            #[cfg(feature = "updater")]
-            if matches!(payload.event(), tauri::webview::PageLoadEvent::Finished) {
-                updater::show_banner_if_ready(window.app_handle(), window.label());
-            }
-            let _ = (&window, &payload);
-        })
     }};
 }
 
@@ -937,10 +905,6 @@ fn build_menu(app: &AppHandle) -> tauri::Result<Menu<tauri::Wry>> {
             &MenuItem::with_id(app, MENU_QUIT, "Quit OpenTakeoff", true, Some("CmdOrCtrl+Q"))?,
         ],
     )?;
-    #[cfg(feature = "updater")]
-    {
-        app_menu.insert_items(&updater::menu_items(app)?.iter().map(|i| i.as_ref()).collect::<Vec<_>>(), 5)?;
-    }
     // Standard edit items: on macOS the clipboard shortcuts in the webview only work through these.
     let edit_menu = Submenu::with_items(
         app,
@@ -967,12 +931,6 @@ fn on_menu(app: &AppHandle, id: &str) {
         MENU_SHOW_DOWNLOADS => open_folder(app, Some(downloads_folder())),
         MENU_MOVE_WORKSPACE => move_workspace(app.clone()),
         MENU_QUIT => quit(app),
-        #[cfg(feature = "updater")]
-        MENU_CHECK_UPDATES => updater::check_in_background(app.clone(), true),
-        #[cfg(feature = "updater")]
-        MENU_APPLY_UPDATE => updater::apply_in_background(app.clone()),
-        #[cfg(feature = "updater")]
-        MENU_BETA_UPDATES => updater::toggle_beta(app),
         _ => {}
     }
 }
@@ -990,8 +948,6 @@ pub fn run() {
         }))
         .plugin(tauri_plugin_opener::init())
         .plugin(tauri_plugin_dialog::init());
-    #[cfg(feature = "updater")]
-    let builder = builder.plugin(tauri_plugin_updater::Builder::new().build());
 
     let app = builder
         .manage(Desktop {
@@ -999,8 +955,6 @@ pub fn run() {
             port: port.clone(),
             views: Mutex::default(),
             portal: Mutex::new(PortalPane::default()),
-            #[cfg(feature = "updater")]
-            updates: updater::State::default(),
         })
         .menu(|app| build_menu(app))
         .on_menu_event(|app, event| on_menu(app, event.id().as_ref()))
@@ -1026,8 +980,6 @@ pub fn run() {
             );
             window.add_child(app_view, LogicalPosition::new(0.0, 0.0), size)?;
             log_line(&handle, &format!("OpenTakeoff {} starting", handle.package_info().version));
-            #[cfg(feature = "updater")]
-            updater::spawn_loop(handle.clone());
             let watcher = handle.clone();
             std::thread::spawn(move || start(&handle));
             std::thread::spawn(move || watch_server(watcher));
@@ -1044,283 +996,6 @@ pub fn run() {
             stop(app);
         }
     });
-}
-
-/// In-app updates (feature `updater`): check at start and every 6 hours, download in the background, then show
-/// "Update available — Restart to update" (banner in the page, menu item, notification). Nothing restarts until
-/// the person chooses to: then the page leaves the canvas (flushing a pending save), the server stops cleanly,
-/// the update is installed and the app restarts.
-#[cfg(feature = "updater")]
-mod updater {
-    use super::*;
-    use crate::updates::{self, Channel};
-    use tauri::menu::{CheckMenuItem, IsMenuItem};
-    use tauri_plugin_updater::{Update, UpdaterExt};
-
-    pub struct Ready {
-        update: Update,
-        bytes: Vec<u8>,
-    }
-
-    #[derive(Default)]
-    pub struct State {
-        ready: Mutex<Option<Ready>>,
-        apply_item: Mutex<Option<MenuItem<tauri::Wry>>>,
-        beta_item: Mutex<Option<CheckMenuItem<tauri::Wry>>>,
-        checking: std::sync::atomic::AtomicBool,
-        applying: std::sync::atomic::AtomicBool,
-    }
-
-    fn settings_file(app: &AppHandle) -> Option<PathBuf> {
-        current_paths(app).map(|p| p.settings_file).or_else(|| DesktopPaths::for_current_user().ok().map(|p| p.settings_file))
-    }
-
-    fn beta_enabled(app: &AppHandle) -> bool {
-        settings_file(app).map(|f| Settings::load(&f).beta_updates).unwrap_or(false)
-    }
-
-    pub fn menu_items(app: &AppHandle) -> tauri::Result<Vec<Box<dyn IsMenuItem<tauri::Wry>>>> {
-        let state = app.state::<Desktop>();
-        let apply = MenuItem::with_id(app, MENU_APPLY_UPDATE, "Restart to update", false, None::<&str>)?;
-        let beta = CheckMenuItem::with_id(app, MENU_BETA_UPDATES, "Beta updates", true, beta_enabled(app), None::<&str>)?;
-        *state.updates.apply_item.lock().unwrap() = Some(apply.clone());
-        *state.updates.beta_item.lock().unwrap() = Some(beta.clone());
-        Ok(vec![
-            Box::new(PredefinedMenuItem::separator(app)?),
-            Box::new(MenuItem::with_id(app, MENU_CHECK_UPDATES, "Check for updates…", true, None::<&str>)?),
-            Box::new(apply),
-            Box::new(beta),
-        ])
-    }
-
-    fn pubkey(app: &AppHandle) -> String {
-        app.config()
-            .plugins
-            .0
-            .get("updater")
-            .and_then(|v| v.get("pubkey"))
-            .and_then(|v| v.as_str())
-            .unwrap_or_default()
-            .to_string()
-    }
-
-    pub fn toggle_beta(app: &AppHandle) {
-        let state = app.state::<Desktop>();
-        let on = state.updates.beta_item.lock().unwrap().as_ref().and_then(|i| i.is_checked().ok()).unwrap_or(false);
-        if let Some(file) = settings_file(app) {
-            let mut settings = Settings::load(&file);
-            settings.beta_updates = on;
-            if let Err(e) = settings.save(&file) {
-                log_line(app, &format!("could not save the beta setting: {e}"));
-            }
-        }
-        log_line(app, &format!("beta updates {}", if on { "on" } else { "off" }));
-        if on {
-            check_in_background(app.clone(), false);
-        }
-    }
-
-    pub fn spawn_loop(app: AppHandle) {
-        std::thread::spawn(move || {
-            std::thread::sleep(Duration::from_secs(
-                std::env::var("OTP_UPDATE_FIRST_CHECK_S").ok().and_then(|v| v.parse().ok()).unwrap_or(30),
-            ));
-            loop {
-                check(&app, false);
-                std::thread::sleep(updates::CHECK_EVERY);
-            }
-        });
-    }
-
-    pub fn check_in_background(app: AppHandle, manual: bool) {
-        std::thread::spawn(move || check(&app, manual));
-    }
-
-    fn tell(app: &AppHandle, manual: bool, message: &str) {
-        log_line(app, message);
-        if manual {
-            app.dialog().message(message).title("Updates").show(|_| {});
-        }
-    }
-
-    fn check(app: &AppHandle, manual: bool) {
-        let state = app.state::<Desktop>();
-        if state.updates.checking.swap(true, Ordering::SeqCst) {
-            return;
-        }
-        struct Done<'a>(&'a std::sync::atomic::AtomicBool);
-        impl Drop for Done<'_> {
-            fn drop(&mut self) {
-                self.0.store(false, Ordering::SeqCst);
-            }
-        }
-        let _done = Done(&state.updates.checking);
-
-        if !updates::pubkey_configured(&pubkey(app)) {
-            return tell(app, manual, "Updates are not set up in this build (no updater key).");
-        }
-        if let Some(ready) = state.updates.ready.lock().unwrap().as_ref() {
-            return tell(app, manual, &format!("OpenTakeoff {} is ready: choose Restart to update.", ready.update.version));
-        }
-        let base = std::env::var("OTP_UPDATE_BASE_URL").ok();
-        let repo = option_env!("OTP_UPDATE_REPO").unwrap_or(updates::DEFAULT_REPO);
-        // Anonymous install count: the platform is asked first (with the install ID) at most once a day and only
-        // while the person allows it; GitHub is the fallback and never gets the ID.
-        let file = settings_file(app);
-        let mut settings = file.as_ref().map(|f| Settings::load(f)).unwrap_or_default();
-        if settings.sync_install_id() {
-            if let Some(f) = &file {
-                let _ = settings.save(f);
-            }
-        }
-        let now = std::time::SystemTime::now().duration_since(std::time::UNIX_EPOCH).map(|d| d.as_secs()).unwrap_or(0);
-        let platform = updates::platform_base(std::env::var("OTP_UPDATE_PLATFORM_URL").ok().as_deref(), base.as_deref());
-        let platform_due = updates::platform_due(settings.last_platform_check, now);
-        let mut platform_answered = false;
-        let mut offers: Vec<(Channel, Update)> = Vec::new();
-        let mut failed: Vec<&'static str> = Vec::new();
-        for &channel in updates::channels(settings.beta_updates) {
-            let mut found: Option<Result<Option<Update>, String>> = None;
-            for endpoint in updates::endpoints(channel, repo, base.as_deref(), platform.as_deref(), settings.id_to_send(), platform_due) {
-                let answer = endpoint
-                    .url
-                    .parse()
-                    .map_err(|e: url::ParseError| e.to_string())
-                    .and_then(|url| app.updater_builder().endpoints(vec![url]).map_err(|e| e.to_string()))
-                    .and_then(|b| match &endpoint.install_id {
-                        Some(id) => b.header(updates::INSTALL_HEADER, id.as_str()).map_err(|e| e.to_string()),
-                        None => Ok(b),
-                    })
-                    .and_then(|b| b.timeout(Duration::from_secs(30)).build().map_err(|e| e.to_string()))
-                    .and_then(|u| tauri::async_runtime::block_on(u.check()).map_err(|e| e.to_string()));
-                match answer {
-                    Ok(update) => {
-                        platform_answered |= endpoint.platform;
-                        found = Some(Ok(update));
-                        break;
-                    }
-                    Err(e) if endpoint.platform => {
-                        log_line(app, &format!("update check ({}) via the platform failed: {e}; trying GitHub", channel.manifest_name()));
-                    }
-                    Err(e) => found = Some(Err(e)),
-                }
-            }
-            match found {
-                Some(Ok(Some(mut update))) => {
-                    // The updater sends its request headers on the download as well. The install ID is for the
-                    // platform's manifest only: never to the host that serves the installer.
-                    update.headers.remove(updates::INSTALL_HEADER);
-                    offers.push((channel, update));
-                }
-                Some(Ok(None)) => log_line(app, &format!("update check ({}): nothing newer", channel.manifest_name())),
-                Some(Err(e)) => {
-                    log_line(app, &format!("update check ({}) failed: {e}", channel.manifest_name()));
-                    failed.push(channel.manifest_name());
-                }
-                None => {
-                    log_line(app, &format!("update check ({}) failed: no answer", channel.manifest_name()));
-                    failed.push(channel.manifest_name());
-                }
-            }
-        }
-        if platform_answered {
-            if let Some(f) = &file {
-                let mut latest = Settings::load(f);
-                latest.last_platform_check = Some(now);
-                let _ = latest.save(f);
-            }
-        }
-        let best = updates::newest(offers.iter().map(|(_, u)| u.version.as_str())).map(str::to_owned);
-        let Some((channel, update)) = best.and_then(|v| offers.into_iter().find(|(_, u)| u.version == v)) else {
-            // Never say "up to date" when a channel could not be checked.
-            return tell(app, manual, &updates::no_update_message(&app.package_info().version.to_string(), &failed));
-        };
-        log_line(app, &format!("update {} available ({:?}); downloading", update.version, channel));
-        let bytes = match tauri::async_runtime::block_on(update.download(|_, _| {}, || {})) {
-            Ok(bytes) => bytes,
-            Err(e) => return tell(app, manual, &format!("The update {} could not be downloaded: {e}", update.version)),
-        };
-        let version = update.version.clone();
-        *state.updates.ready.lock().unwrap() = Some(Ready { update, bytes });
-        log_line(app, &format!("update {version} downloaded and verified; waiting for Restart to update"));
-        announce(app, &version);
-    }
-
-    fn announce(app: &AppHandle, version: &str) {
-        let state = app.state::<Desktop>();
-        if let Some(item) = state.updates.apply_item.lock().unwrap().as_ref() {
-            let _ = item.set_text(format!("Restart to update to {version}"));
-            let _ = item.set_enabled(true);
-        }
-        if let Some(w) = window(app) {
-            let _ = w.eval(updates::banner_js(version));
-        }
-        let mut note = notify_rust::Notification::new();
-        note.summary("Update available").body(&format!("OpenTakeoff {version} is ready. Restart to update when it suits you.")).appname("OpenTakeoff");
-        let _ = note.show();
-    }
-
-    /// After a page loaded (in the app's webview or a popup): show the update banner when one is ready.
-    pub fn show_banner_if_ready(app: &AppHandle, label: &str) {
-        let Some(window) = app.get_webview(label) else { return };
-        let version = app.state::<Desktop>().updates.ready.lock().ok().and_then(|r| r.as_ref().map(|r| r.update.version.clone()));
-        if let (Some(version), Ok(url)) = (version, window.url()) {
-            if url.scheme() == "http" {
-                let _ = window.eval(updates::banner_js(&version));
-            }
-        }
-    }
-
-    pub fn apply_in_background(app: AppHandle) {
-        std::thread::spawn(move || apply(&app));
-    }
-
-    fn apply(app: &AppHandle) {
-        let state = app.state::<Desktop>();
-        if state.updates.ready.lock().unwrap().is_none() || state.updates.applying.swap(true, Ordering::SeqCst) {
-            return;
-        }
-        let version = state.updates.ready.lock().unwrap().as_ref().map(|r| r.update.version.clone()).unwrap_or_default();
-        log_line(app, &format!("installing update {version}: flushing the page, stopping the server"));
-        // 1. Leave the canvas inside the app: React unmounts it and flushes a pending save.
-        if let Some(w) = window(app) {
-            let _ = w.eval(updates::FLUSH_JS);
-        }
-        for (label, w) in app.webview_windows() {
-            if label.starts_with(POPUP_PREFIX) {
-                let _ = w.close();
-            }
-        }
-        std::thread::sleep(Duration::from_secs(3));
-        // 2. Stop the server gracefully (in-flight requests finish) and release the workspace.
-        show_splash(app, "updating");
-        if let Ok(mut inner) = state.inner.lock() {
-            inner.shutting_down = true;
-        }
-        stop(app);
-        // 3. Install (verifies the signature again), then restart into the new version.
-        let result = state.updates.ready.lock().unwrap().as_ref().map(|r| r.update.install(&r.bytes));
-        match result {
-            Some(Ok(())) => {
-                log_line(app, &format!("update {version} installed; restarting"));
-                app.request_restart();
-            }
-            Some(Err(e)) => {
-                log_line(app, &format!("update {version} failed to install: {e}"));
-                app.dialog()
-                    .message(format!("The update could not be installed: {e}\nOpenTakeoff keeps running the current version."))
-                    .kind(MessageDialogKind::Error)
-                    .blocking_show();
-                if let Ok(mut inner) = state.inner.lock() {
-                    inner.shutting_down = false;
-                }
-                state.updates.applying.store(false, Ordering::SeqCst);
-                show_splash(app, "starting");
-                start(app);
-            }
-            None => state.updates.applying.store(false, Ordering::SeqCst),
-        }
-    }
 }
 
 #[cfg(test)]
