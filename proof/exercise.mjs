@@ -10,7 +10,7 @@ import { StdioClientTransport } from "@modelcontextprotocol/sdk/client/stdio.js"
 const cwd = "/opt/opentakeoff";
 const localToken = randomBytes(32).toString("hex");
 const traceRun = process.argv.includes("--trace-run");
-const idleSeconds = process.argv.includes("--quick") ? 0 : 120;
+const idleSeconds = process.argv.includes("--quick") ? 0 : 121;
 const base = mkdtempSync(join(tmpdir(), "takeoff-proof-"));
 const transport = new StdioClientTransport({
   command: traceRun ? "python" : join(cwd, "headless/entrypoint.sh"),
@@ -62,6 +62,10 @@ try {
   const index = await person(`/api/projects/${project}/plan-index/rebuild`, "POST");
   assert.equal(index.status, 402, JSON.stringify(index.data));
   assert.match(index.data.detail.message, /Plan Indexer are disabled/);
+  const hosted = await person(`/api/projects/${project}/canvas/more-doors?sheet=${sheet}`, "POST");
+  assert.equal(hosted.status, 402, JSON.stringify(hosted.data));
+  assert.match(hosted.data.detail.message, /hosted services.*disabled/);
+  console.log("PASS Plan Indexer and hosted door model refusals");
   const image = (await client.readResource({
     uri: `takeoff://project/${project}/sheet/${sheet}/image`,
   })).contents[0];
@@ -75,13 +79,32 @@ try {
     { sheet_id: sheet, label: "1/4\" = 1'-0\"" });
   assert.equal(scale.status, 200, JSON.stringify(scale.data));
   const verts = [[243, 1361], [1217, 1361], [1217, 787], [243, 787]];
-  const area = (await call("measure_polygon", { sheet, verts, condition: "LVT-1" })).data.area_sf;
+  const polygon = (await call("measure_polygon", { sheet, verts, condition: "LVT-1" })).data;
+  const area = polygon.area_sf;
   assert.ok(Math.abs(area - 431.39) < 0.01, JSON.stringify({ area }));
-  const length = (await call("measure_line", { sheet, pts: [[243, 1361], [1217, 1361]], condition: "WB-1" })).data.length_lf;
+  const line = (await call("measure_line", { sheet, pts: [[243, 1361], [1217, 1361]], condition: "WB-1" })).data;
+  const length = line.length_lf;
   assert.ok(Math.abs(length - 27.0556) < 0.01, JSON.stringify({ length }));
-  const count = (await call("place_count", { sheet, points: [[700, 1000], [1700, 1000]], condition: "FD-1" })).data.ea_total;
+  const markers = (await call("place_count", { sheet, points: [[700, 1000], [1700, 1000]], condition: "FD-1" })).data;
+  const count = markers.ea_total;
   assert.equal(count, 2);
   console.log(`PASS scale and quantity tools, ${area} SF, ${length} LF, ${count} EA`);
+
+  const ids = [polygon.shape_id, line.shape_id, ...markers.shape_ids];
+  assert.equal(new Set(ids).size, 4);
+  assert.ok(ids.every(Boolean));
+  const review = (await call("propose_shape_review", {
+    project_id: project, op: "keep", shape_ids: ids, reason: "offline proof",
+  })).data;
+  assert.equal(review.state, "awaiting_approval");
+  const decision = await person(
+    `/api/projects/${project}/agent-approvals/${review.approval.approval_id}/decision`,
+    "POST", { approve: true, execute: true },
+  );
+  assert.equal(decision.data.state, "committed", JSON.stringify(decision.data));
+  const verified = (await call("verify_takeoff", { project_id: project, shape_ids: ids })).data;
+  assert.equal(verified.pending_review, false);
+  console.log("PASS local HTTP review and commit of four MCP marks");
 
   const dxf = join(base, "plan.dxf");
   await call("export_dxf", { project_id: project, sheet, path: dxf });

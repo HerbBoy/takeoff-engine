@@ -38,11 +38,14 @@ test "$status" -eq 0
 # use the peer established by connect, which is also traced.
 awk '
     /(connect|sendto|sendmsg|sendmmsg)\(/ && /sa_family=AF_INET/ {
-        if ($0 ~ /sin_port=htons\(8765\)/ && $0 ~ /inet_addr\("127\.0\.0\.1"\)/) {
-            ++loopback
-        } else {
-            print
-            ++external
+        count = split($0, destinations, "sa_family=AF_INET")
+        for (i = 2; i <= count; ++i) {
+            if (destinations[i] ~ /^, sin_port=htons\(8765\), sin_addr=inet_addr\("127\.0\.0\.1"\)/) {
+                ++loopback
+            } else {
+                print
+                ++external
+            }
         }
     }
     END {
