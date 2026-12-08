@@ -501,7 +501,7 @@ async function present(client, spec, res, local, env) {
     const rooms = data.rooms ?? [];
     data = {
       ...data,
-      rooms: rooms.map((room) => ({ ...room, label: room.room })),
+      rooms: rooms.filter((room) => !room.withheld_reason).map((room) => ({ ...room, label: room.room })),
       withheld: [
         ...rooms.filter((room) => room.withheld_reason)
           .map((room) => ({ label: room.room, reason: room.withheld_reason })),

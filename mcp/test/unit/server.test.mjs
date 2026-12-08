@@ -93,7 +93,8 @@ test("headless detect_rooms stays within the app cap and reports room labels and
       } },
     }],
     answers: { detect_rooms: { is_error: false, json: {
-      candidate_mode: true, rooms: [{ room: "101", area_sf: 50 }], no_clean_ring: ["102"],
+      candidate_mode: true, rooms: [{ room: "101", area_sf: 50 }, { room: "103", withheld_reason: "too small" }],
+      no_clean_ring: ["102"],
     } } },
   });
   const m = await connect({
@@ -102,7 +103,8 @@ test("headless detect_rooms stays within the app cap and reports room labels and
   const result = await m.call("detect_rooms", { project_id: "p1", sheet_id: "plan.pdf", max_rooms: 30 });
   assert.equal(app.calls.at(-1).args.max_rooms, 25);
   assert.equal(result.data.rooms[0].label, "101");
-  assert.equal(result.data.withheld[0].label, "102");
+  assert.deepEqual(result.data.rooms.map((r) => r.label), ["101"]);
+  assert.deepEqual(result.data.withheld.map((r) => r.label), ["103", "102"]);
 });
 
 test("an exact-action approval passes through as the answer, not an error", async () => {
