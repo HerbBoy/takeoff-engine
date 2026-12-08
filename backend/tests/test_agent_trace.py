@@ -116,6 +116,24 @@ def test_trace_room_is_layer_aware_end_to_end(ws):
     assert doc["shapes"] == []
 
 
+def test_headless_trace_candidate_exposes_its_verified_preview(ws, monkeypatch):
+    client, _ = ws
+    monkeypatch.setenv("OTP_HEADLESS", "1")
+    monkeypatch.delenv("OTP_TEST_INDEXER_STANDIN")
+
+    response = client.post(
+        "/api/projects/p1/canvas/agent-candidates/analyze/trace_room",
+        json={"sheet_id": SHEET, "seed_norm": [0.325, 0.3], "engine": "flood"},
+        headers=HDR,
+    )
+
+    assert response.status_code == 200, response.text
+    out = response.json()
+    (candidate,) = out["candidates"]
+    assert candidate["candidate_id"] == out["candidate_id"]
+    assert candidate["preview"]["area_sf"] == pytest.approx(ROOM_SF, abs=2.0)
+
+
 def test_scan_page_answers_no_vectors_with_the_playbook_note(ws):
     client, _ = ws
     r = _trace(client, {"sheet_id": f"{SHEET}#2", "seed_norm": [0.5, 0.5]})
@@ -124,7 +142,13 @@ def test_scan_page_answers_no_vectors_with_the_playbook_note(ws):
         assert "manual playbook" in r.json()["note"]
 
 
-def test_detect_rooms_finds_the_labeled_room_and_proposes_pencil(ws):
+@pytest.mark.parametrize("headless", [False, True], ids=["indexed", "offline"])
+def test_detect_rooms_finds_the_labeled_room_and_proposes_pencil(ws, monkeypatch, headless):
+    if headless:
+        import served_reading
+        monkeypatch.setenv("OTP_HEADLESS", "1")
+        monkeypatch.delenv("OTP_TEST_INDEXER_STANDIN")
+        monkeypatch.setattr(served_reading, "STANDIN", None)
     client, tmp = ws
     r = _detect(client, {"sheet_id": SHEET})
     assert r.status_code == 200, r.text

@@ -19,6 +19,11 @@ MANUAL_TOOLS = frozenset({'symbol_sweep', 'trace_line'})
 
 def _environment(payload, module):
     env = worker_environment()
+    if os.getenv('OTP_HEADLESS') == '1':
+        env['OTP_HEADLESS'] = '1'
+        if module == 'analysis_rooms' or (module == 'analysis_operations' and payload.get('tool') == 'trace_room'):
+            # These workers use local geometry and PDF text in headless mode.
+            return env
     if module == 'analysis_operations' and payload.get('tool') in MANUAL_TOOLS:
         return {**env, plan_reading.GRANT_ENV: '1'}
     return plan_reading.child_env(env)        # reading plans (rooms from their labels, ...): the Plan Indexer

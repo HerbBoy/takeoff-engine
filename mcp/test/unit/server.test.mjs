@@ -84,6 +84,29 @@ test("a scoped tool needs project_id; its other arguments go to the app unchange
   assert.deepEqual(app.calls.at(-1), { name: "list_projects", projectId: null, args: {} });
 });
 
+test("headless detect_rooms stays within the app cap and reports room labels and refusals", async () => {
+  const app = fakeApp({
+    tools: [{
+      name: "detect_rooms", stage: "measure", scoped: true,
+      input_schema: { type: "object", properties: {
+        sheet_id: { type: "string" }, max_rooms: { type: "integer", maximum: 25 },
+      } },
+    }],
+    answers: { detect_rooms: { is_error: false, json: {
+      candidate_mode: true, rooms: [{ room: "101", area_sf: 50 }, { room: "103", withheld_reason: "too small" }],
+      no_clean_ring: ["102"],
+    } } },
+  });
+  const m = await connect({
+    client: app, staged: false, env: { OTP_HEADLESS: "1", OPENTAKEOFF_ONE_CLICK: "1" },
+  });
+  const result = await m.call("detect_rooms", { project_id: "p1", sheet_id: "plan.pdf", max_rooms: 30 });
+  assert.equal(app.calls.at(-1).args.max_rooms, 25);
+  assert.equal(result.data.rooms[0].label, "101");
+  assert.deepEqual(result.data.rooms.map((r) => r.label), ["101"]);
+  assert.deepEqual(result.data.withheld.map((r) => r.label), ["103", "102"]);
+});
+
 test("an exact-action approval passes through as the answer, not an error", async () => {
   const pending = { is_error: false, state: "awaiting_approval", review_url: "http://127.0.0.1:1/approvals/p1/apr_1",
     approval: { approval_id: "apr_1" }, message: "propose_price_edit: nothing ran yet." };

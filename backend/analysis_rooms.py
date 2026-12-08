@@ -1,5 +1,6 @@
 """Private geometry worker; no keys, HTTP requests or project writes."""
 import json
+import os
 from pathlib import Path
 from types import SimpleNamespace
 from fastapi import HTTPException
@@ -9,7 +10,7 @@ def run(request):
     import sheet_image
     body=SimpleNamespace(**request['body'])
     source_dir=Path(request['source_dir']);ann=request['annotations']
-    doc=sheet_image.extract_sheet_text(source_dir,body.sheet_id)
+    doc=sheet_image.room_label_lines(source_dir,body.sheet_id)
     lines=doc.get('lines') or [];page_pt=doc['page_pt'];upp=request['upp']
     def checkpoint(rooms,examined,total):
         path=Path(request['partial_path']);temporary=path.with_suffix('.tmp')
@@ -25,15 +26,16 @@ def run(request):
             temporary.write_text(json.dumps({'sheet':body.sheet_id,'calibrated':bool(upp),**value}))
             temporary.replace(path)
         named_rooms=[]
-        try:   # room names and their boxes as the Plan Indexer read them (graph.rooms[].name_bbox, page fractions)
-            import plan_index
-            graph=plan_index.graph(source_dir.parent) or {}
-            graph=graph.get('graph',graph)
-            named_rooms=[{'tag':r['tag'],'bbox':r['bbox'],'name_bbox':r['name_bbox']} for r in graph.get('rooms') or []
-                         if r.get('sheet')==body.sheet_id and r.get('name') and r.get('tag')
-                         and len(r.get('bbox') or [])==4 and len(r.get('name_bbox') or [])==4]
-        except Exception:   # noqa: BLE001 - no indexed read: shape-validated labels only, as before the index
-            named_rooms=[]
+        if os.getenv("OTP_HEADLESS") != "1":
+            try:   # room names and their boxes as the Plan Indexer read them (graph.rooms[].name_bbox, page fractions)
+                import plan_index
+                graph=plan_index.graph(source_dir.parent) or {}
+                graph=graph.get('graph',graph)
+                named_rooms=[{'tag':r['tag'],'bbox':r['bbox'],'name_bbox':r['name_bbox']} for r in graph.get('rooms') or []
+                             if r.get('sheet')==body.sheet_id and r.get('name') and r.get('tag')
+                             and len(r.get('bbox') or [])==4 and len(r.get('name_bbox') or [])==4]
+            except Exception:   # noqa: BLE001 - no indexed read: shape-validated labels only, as before the index
+                named_rooms=[]
         result=converse(node_bin(),'detect-rooms',
             {'page_pt':page_pt,'lines':lines,'named_rooms':named_rooms,'units_per_px':upp,'min_area_sf':body.min_area_sf,
              'sensitivity':body.sensitivity,'rooms':body.rooms,'max_rooms':body.max_rooms,'region':body.region},fetch,timeout_s=44,partial_cb=partial)

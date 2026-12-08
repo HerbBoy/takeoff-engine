@@ -381,6 +381,8 @@ def register(project_id: str, ann: dict, output: dict, tool: str, scope: str, be
     out["candidate_mode"] = True
     out["analysis_id"] = analysis_id
     out["candidate_count"] = len(issued)
+    if tool == "trace_room":
+        out["candidates"] = [{"candidate_id": key, "preview": records[key]["preview"]} for key in issued]
     out["candidate_inspection_available"] = bool(issued)
     inspection='Inspect candidate IDs with get_candidate/get_candidate_image; propose selected IDs with propose_candidates and an existing condition_id. Coverage warnings still apply.'
     fallback={

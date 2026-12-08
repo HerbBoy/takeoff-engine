@@ -31,6 +31,40 @@ def test_pipe_workers_do_not_boot_the_web_application(worker,monkeypatch,tmp_pat
     assert result['rooms']==[] and seen[0][0]=='detect-rooms'
 
 
+@pytest.mark.parametrize("auto_fallback,saved_splits,expected", [
+    (True, [], ["fills", "flood"]),
+    (False, [], ["fills"]),
+    (True, [[[0, 0], [1, 1]]], ["fills"]),
+])
+def test_offline_fills_fallback_honors_explicit_engine_and_saved_splits(
+    monkeypatch, tmp_path, auto_fallback, saved_splits, expected,
+):
+    import analysis_operations
+    import main
+
+    engines = []
+
+    def trace(source, body, annotations, upp, page_pt, node):
+        engines.append(body.engine)
+        return {"status": "open" if body.engine == "fills" else "ok"}
+
+    monkeypatch.setattr(main, "_trace_room_geometry", trace)
+    result = analysis_operations.run({
+        "operation": "trace_room",
+        "body": {"sheet_id": "plan.pdf", "seed_norm": [.5, .5], "engine": "fills"},
+        "source_dir": str(tmp_path),
+        "annotations": {"sheets": [{"sheet_id": "plan.pdf", "fills_splits": saved_splits}]},
+        "upp": .05,
+        "page_pt": [200, 100],
+        "fallback_to_flood": auto_fallback,
+    })
+    assert engines == expected
+    if expected[-1] == "flood":
+        assert result == {"status": "ok", "engine": "flood", "fallback_from": "fills"}
+    else:
+        assert result == {"status": "open"}
+
+
 def program(monkeypatch,script):
     original=subprocess.Popen
     children=[]

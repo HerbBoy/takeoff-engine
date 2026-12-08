@@ -14446,6 +14446,7 @@ class AgentTraceRoomBody(BaseModel):
                             #   sealed on the centerline from the swing arcs; wall_fills.py)
     splits: list[list[list[float]]] | None = None    # fills only: explicit finish-split segments [[x0,y0],[x1,y1]] (page fractions)
     excludes: list[list[float]] | None = None        # fills only: rects [x0,y0,x1,y1] whose interior fills are casework, not walls
+    _fallback_to_flood: bool = PrivateAttr(default=False)
 
 
 @app.post("/api/projects/{project_id}/canvas/agent-trace-room")
@@ -14500,6 +14501,7 @@ def _agent_trace_room_work(project_id: str, body: AgentTraceRoomBody, request: R
         'operation':'trace_room','tool':'trace_room','body':body.model_dump(),
         'source_dir':str(source_dir),'annotations':ann,'upp':upp,'page_pt':[W,H],
         'sam_models':os.getenv('SPLINE_SAM_MODELS',''),
+        'fallback_to_flood': body._fallback_to_flood,
     },timeout=180. if body.engine=='sam2' else 45.,module='analysis_operations')
     if result.get('error'):raise HTTPException(**result['error'])
     return result
@@ -14847,7 +14849,7 @@ def _agent_detect_rooms_work(project_id: str, body: AgentDetectRoomsBody, reques
                                    "install node, or run this verb through the MCP server")
     source_dir = store.PROJECTS_DIR / project_id / "source"
     try:
-        doc = sheet_image.extract_sheet_text(source_dir, body.sheet_id)
+        doc = sheet_image.room_label_lines(source_dir, body.sheet_id)
     except FileNotFoundError:
         raise HTTPException(status_code=404, detail="source sheet not found")
     except IndexError:
@@ -15031,6 +15033,11 @@ async def agent_candidate_analysis(project_id: str, tool: str, request: Request)
         from agent_runtime.tracing import select
         recommendation = await run_in_threadpool(select, project_id, tool, body, before)
         body.engine = recommendation["engine"]
+        if tool == "trace_room":
+            body._fallback_to_flood = (
+                os.getenv("OTP_HEADLESS") == "1" and body.engine == "fills"
+                and body.mode != "field" and not (body.splits or body.excludes)
+            )
     try:
         if tool == "trace_room":
             output = await agent_trace_room(project_id, body, request)
@@ -15051,7 +15058,7 @@ async def agent_candidate_analysis(project_id: str, tool: str, request: Request)
         output["calibration_region_id"] = body.calibration_region_id
     if recommendation:
         output["tracing_recommendation"] = recommendation
-    if getattr(body, "engine", None):
+    if getattr(body, "engine", None) and not output.get("fallback_from"):
         output["engine"] = body.engine
     def publish_candidates():
         with project_write_lock(project_id), _ANN_LOCK:
