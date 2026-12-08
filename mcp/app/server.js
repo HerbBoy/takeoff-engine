@@ -287,6 +287,10 @@ export function buildServer({ env = process.env, fetchImpl = fetch, client, kent
     if (!spec) return fail(`Unknown tool ${name}.`);
     if (!stages.isOpen(spec.stage)) return fail(closedToolMessage(name, spec.stage));
     const { sent, local } = splitArgs(compatArgs(spec, args));
+    if (headless && name === "detect_rooms") {
+      const cap = spec.input_schema?.properties?.max_rooms?.maximum;
+      if (Number.isInteger(sent.max_rooms) && sent.max_rooms > cap) sent.max_rooms = cap;
+    }
     if (spec.scoped !== false && !local.project_id && legacyOn && OS_NAMES.includes(name) && currentProject) local.project_id = currentProject;
     if (spec.scoped !== false && !local.project_id) return fail(`${name} works on a project: pass project_id (list_projects names them).`);
     if (local.project_id) currentProject = local.project_id;
@@ -492,6 +496,18 @@ async function present(client, spec, res, local, env) {
   if (res.image?.data) {
     return { content: [{ type: "image", data: res.image.data, mimeType: res.image.media_type || "image/png" },
       { type: "text", text: JSON.stringify(data, null, 1) }] };
+  }
+  if (env.OTP_HEADLESS === "1" && spec.name === "detect_rooms" && data?.candidate_mode) {
+    const rooms = data.rooms ?? [];
+    data = {
+      ...data,
+      rooms: rooms.map((room) => ({ ...room, label: room.room })),
+      withheld: [
+        ...rooms.filter((room) => room.withheld_reason)
+          .map((room) => ({ label: room.room, reason: room.withheld_reason })),
+        ...(data.no_clean_ring ?? []).map((label) => ({ label, reason: "no enclosed room around the label" })),
+      ],
+    };
   }
   return ok(data ?? {});
 }

@@ -7,6 +7,7 @@ paint flags. Words ride as placed rectangles with a baseline-start (x, y).
 Built with fitz so a rotated page proves the frame-alignment law too.
 """
 import pdf_fixtures as fitz
+import pytest
 
 import sheet_image
 
@@ -51,7 +52,12 @@ def test_ink_subpaths_follow_the_drawing_grain(tmp_path):
     assert 100 / 700 < w["y"] < 300 / 700
 
 
-def test_ink_is_uncapped_and_frame_aligned_on_a_rotated_page(tmp_path):
+@pytest.mark.parametrize("headless", [False, True], ids=["indexed", "offline"])
+def test_ink_is_uncapped_and_frame_aligned_on_a_rotated_page(tmp_path, monkeypatch, headless):
+    if headless:
+        import served_reading
+        monkeypatch.setenv("OTP_HEADLESS", "1")
+        monkeypatch.setattr(served_reading, "STANDIN", None)
     src = _sheet(tmp_path, rotation=90)
     ink = sheet_image.extract_sheet_ink(src, "A-1.pdf")
     # visual frame: a 1000×700 page rotated 90° reads 700 wide × 1000 tall

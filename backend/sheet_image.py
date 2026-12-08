@@ -470,6 +470,24 @@ def extract_sheet_text(source_dir: Path, sheet_key: str, *, crop=None,
     return {**got, "sheet": sheet_key}
 
 
+def room_label_lines(source_dir: Path, sheet_key: str) -> dict:
+    """Room detection's text seeds, in the sheet's visual frame."""
+    if os.getenv("OTP_HEADLESS") != "1":
+        return extract_sheet_text(source_dir, sheet_key)
+
+    fname, page_no = _parse_key(sheet_key)
+    with pdfdoc.open_pdf(source_dir / Path(fname).name) as doc:
+        page = doc[page_no]
+        W, H = page.rect.width, page.rect.height
+        matrix = page.rotation_matrix
+        lines = []
+        for line, text in pdfdoc.line_texts(page):
+            if text.strip():
+                box = fitz.Rect(line["bbox"]) * matrix
+                lines.append({"text": text, "bbox": [box.x0 / W, box.y0 / H, box.x1 / W, box.y1 / H]})
+    return {"sheet": sheet_key, "page_pt": [W, H], "lines": lines[:MAX_TEXT_LINES]}
+
+
 def sheet_page_count(path: Path) -> int:
     """Pages in the file (geometry, free)."""
     with pdfdoc.open_pdf(path) as doc:
@@ -751,11 +769,20 @@ def extract_sheet_ink(source_dir: Path, sheet_key: str) -> dict:
         subpaths.append(cur)
     for sp in subpaths:
         del sp["k"]
-    # positioned text: the sheet's words (text layer and SHX labels) as the Plan Indexer reads them (page-text
-    # sheet_words), kept at word grain (a room tag is one word; a schedule row is not). The ink itself is geometry.
-    import served_reading
+    # The network uses placed words to recognize label boxes. Headless has the
+    # native PDF text layer, while the indexed reader can also recover SHX labels.
     fname, page_no = _parse_key(sheet_key)
-    words, W, H = served_reading.sheet_words(source_dir / Path(fname).name, page_no)
+    path = source_dir / Path(fname).name
+    if os.getenv("OTP_HEADLESS") == "1":
+        with pdfdoc.open_pdf(path) as doc:
+            page = doc[page_no]
+            W, H = page.rect.width, page.rect.height
+            matrix = page.rotation_matrix
+            words = [(*(fitz.Rect(coords) * matrix), text)
+                     for *coords, text, _block, _line, _word in pdfdoc.words(page)]
+    else:
+        import served_reading
+        words, W, H = served_reading.sheet_words(path, page_no)
     texts: list[dict] = []
     for x0, y0, x1, y1, word, *_ in words:
         if not str(word).strip():

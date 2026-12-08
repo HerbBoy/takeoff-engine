@@ -65,7 +65,8 @@ def main():
         # Forward only local job configuration to the service and its workers.
         env = {name: os.environ[name] for name in
                ("PATH", "HOME", "LANG", "PYTHONUNBUFFERED", "PYTHONDONTWRITEBYTECODE",
-                "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "OTP_OCR_MODEL_DIR") if name in os.environ}
+                "OPENBLAS_NUM_THREADS", "OMP_NUM_THREADS", "OTP_OCR_MODEL_DIR",
+                "OPENTAKEOFF_ONE_CLICK") if name in os.environ}
         env.update(OTP_HEADLESS="1", OTP_REQUIRE_SIGN_IN="0", OPENTAKEOFF_NO_BROWSER="1", OTP_LOCAL_TOKEN=token,
                    SPLINE_SESSION_SECRET=secrets.token_urlsafe(32), OTP_SECRET_KEY=secrets.token_hex(32),
                    SPLINE_WORKSPACE=os.getenv("SPLINE_WORKSPACE") or str(Path(job) / "workspace"),

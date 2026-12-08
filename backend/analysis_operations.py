@@ -13,8 +13,22 @@ def run(request):
             import os
             os.environ['SPLINE_SAM_MODELS']=request['sam_models']
         body=main.AgentTraceRoomBody.model_validate(request['body'])
-        return main._trace_room_geometry(source,body,request['annotations'],request['upp'],
-                                        request['page_pt'],main._node_bin())
+        annotations = request["annotations"]
+        node = main._node_bin()
+
+        def trace(trace_body):
+            return main._trace_room_geometry(source, trace_body, annotations, request["upp"],
+                                             request["page_pt"], node)
+
+        result = trace(body)
+        if request.get("fallback_to_flood") and result.get("status") == "open":
+            if not any(main._sheet_fill_aids(annotations, body.sheet_id)):
+                # Painted walls can leave a gap that the local vector mask closes.
+                fallback = trace(body.model_copy(update={"engine": "flood"}))
+                if fallback.get("status") == "ok":
+                    return {**fallback, "engine": "flood", "fallback_from": "fills"}
+                result["fallback_attempt"] = {"engine": "flood", "status": fallback.get("status")}
+        return result
     if request['operation']!='conversation':raise ValueError('unsupported geometry operation')
     def fetch(crop,drop,sheet=None):
         try:
